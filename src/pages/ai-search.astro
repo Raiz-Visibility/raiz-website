@@ -10,7 +10,15 @@ import tool from '../ai-search/5-industry-tool.html?raw';
 const title = 'The AI Search Divide — Raiz Visibility';
 const description = 'A research briefing from Raiz: across 10,000+ businesses and 150M data points, what separates businesses AI recommends from those it overlooks.';
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const blocks = [hero, video, shift, divide, tool];
+// The live chart form posts to the platform API; both values come from repo vars.
+const reportEndpoint = import.meta.env.PUBLIC_LEAD_REPORT_ENDPOINT || '';
+let chartEndpoint = '';
+// Swap the last path segment so any path prefix in front of /public/ is kept.
+try { chartEndpoint = reportEndpoint ? new URL('lead-chart', new URL(reportEndpoint)).href : ''; } catch { chartEndpoint = ''; }
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const liveTool = tool.replace('%%LEAD_CHART_ENDPOINT%%', attr(chartEndpoint)).replace('%%TURNSTILE_SITE_KEY%%', attr(sitekey));
+const blocks = [hero, video, shift, divide, liveTool];
 ---
 <!doctype html>
 <html lang="en">

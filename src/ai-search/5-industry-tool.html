@@ -416,6 +416,28 @@
 
 /* Results wait until a visitor clicks "Reveal" (only while this block's script is running) */
 html.rz-tool:not(.rz-revealed) [data-rzi-after-reveal]{ display:none !important; }
+/* The live chart and the booking section wait until the form is sent */
+html:not(.rz-chart) [data-rzi-after-chart]{ display:none !important; }
+
+/* Live AI search profile */
+.rzc-hp{ position:absolute !important; left:-9999px; width:1px; height:1px; opacity:0; }
+.rzc-status{ margin:18px 0 0; font-family:'Geist Mono', ui-monospace, monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--rzi-on-dark-muted); }
+.rzc-status.is-error{ color:#FF8A73; }
+.rzc-grid{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:32px; align-items:center; }
+.rzc-list{ list-style:none; margin:0; padding:0; }
+.rzc-item{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; padding:14px 0; border-top:1px solid rgba(241,237,228,.13); }
+.rzc-item:first-child{ border-top:0; }
+.rzc-item__name{ font-size:16px; color:#F1EDE4; }
+.rzc-item__band{ font-family:'Geist Mono', ui-monospace, monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--rzi-on-dark-muted); align-self:center; }
+.rzc-item__bar{ grid-column:1 / -1; height:6px; border-radius:3px; background:rgba(241,237,228,.10); overflow:hidden; }
+.rzc-item__bar i{ display:block; height:100%; width:calc(var(--v, 0) * 1%); background:var(--rzi-win); border-radius:3px; transition:width .9s cubic-bezier(.2,1,.4,1); }
+.rzc-item.is-pending .rzc-item__band::after{ content:''; display:inline-block; width:8px; height:8px; margin-left:8px; border-radius:50%; background:var(--rzi-accent); animation:rzc-pulse 1s ease-in-out infinite alternate; vertical-align:middle; }
+.rzc-item.is-band-strong .rzc-item__band{ color:var(--rzi-win); }
+.rzc-item.is-band-short .rzc-item__band{ color:#FF8A73; }
+.rzc-figure .rzi-radar__shape polygon, .rzc-figure .rzi-radar__shape circle{ transition:all .9s cubic-bezier(.2,1,.4,1); }
+@keyframes rzc-pulse{ from{ opacity:.25; } to{ opacity:1; } }
+@media (max-width:860px){ .rzc-grid{ grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce){ .rzc-item__bar i, .rzc-figure .rzi-radar__shape polygon{ transition:none; } .rzc-item.is-pending .rzc-item__band::after{ animation:none; } }
 
 /* =====================================================================
    ANIMATION (from the donor site)
@@ -466,27 +488,34 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
       <div class="rzi-main rzi-explore__copy">
         <p class="rzi-lead" data-rz="up">Every industry has businesses emerging as leaders in AI search.</p>
         <p class="rzi-body" data-rz="up">What’s separating the businesses getting recommended from those getting overlooked in your industry?</p>
-        <p class="rzi-pivot" data-rz="up">Explore your market. See what winning looks like today.</p>
+        <p class="rzi-pivot" data-rz="up">See where your business stands today.</p>
       </div>
 
       <div class="rzi-side">
-        <!-- The industry and market lists come from the data near the bottom of this block -->
-        <form class="rzi-tool" data-rz="up" novalidate="">
-          <label class="rzi-field">
-            <span class="rzi-field__label">Industry</span>
-            <span class="rzi-select"><select name="industry" class="is-empty"><option value="">Select industry</option></select></span>
-          </label>
-          <label class="rzi-field">
-            <span class="rzi-field__label">Geographic market</span>
-            <span class="rzi-select"><select name="market" class="is-empty"><option value="">Select geographic market</option></select></span>
-          </label>
+        <!-- The visitor's own AI search profile: posts to the platform API's POST /public/lead-chart
+             (the address and the security check key are filled in when the site is built) -->
+        <form class="rzi-tool" data-rz="up" novalidate="" data-rzc-form="" data-endpoint="%%LEAD_CHART_ENDPOINT%%" data-sitekey="%%TURNSTILE_SITE_KEY%%">
           <label class="rzi-field">
             <span class="rzi-field__label">Your website</span>
-            <input class="rzi-input" type="text" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" spellcheck="false">
+            <input class="rzi-input" type="text" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" spellcheck="false" required="">
           </label>
-          <p class="rzi-tool__error" role="alert" hidden="">Select your industry and market, and add your website, to continue.</p>
-          <button class="rzi-btn" type="submit">Reveal the Winning Profile <span aria-hidden="true">→</span></button>
-          <p class="rzi-tool__note">Instant access. No email required.</p>
+          <label class="rzi-field">
+            <span class="rzi-field__label">Business name</span>
+            <input class="rzi-input" type="text" name="business_name" autocomplete="organization" placeholder="Your Business Co." required="">
+          </label>
+          <label class="rzi-field">
+            <span class="rzi-field__label">City</span>
+            <input class="rzi-input" type="text" name="city" autocomplete="address-level2" placeholder="Austin, TX" required="">
+          </label>
+          <label class="rzi-field">
+            <span class="rzi-field__label">Main service</span>
+            <input class="rzi-input" type="text" name="service" placeholder="Roof repair" required="">
+          </label>
+          <input type="text" name="fax" tabindex="-1" autocomplete="off" aria-hidden="true" class="rzc-hp">
+          <div data-turnstile=""></div>
+          <p class="rzi-tool__error" role="alert" hidden="">Please fill in all four fields to continue.</p>
+          <button class="rzi-btn" type="submit">Show My AI Search Profile <span aria-hidden="true">→</span></button>
+          <p class="rzi-tool__note">Free. No email required. Your chart builds live, in a minute or two.</p>
           <div class="rzi-scan" role="status" aria-live="polite" hidden="">
             <p class="rzi-scan__title">Building your industry profile</p>
             <ol class="rzi-scan__steps">
@@ -499,6 +528,31 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
       </div>
     </div>
 
+  </div>
+</section>
+
+
+<!-- ===================== 1b. YOUR AI SEARCH PROFILE (live, opens after the form is sent) ===================== -->
+<section class="rzi rzi-results rzc" id="your-profile" data-rzi-after-chart="" aria-labelledby="rzc-heading">
+  <div class="rzi__container">
+    <div class="rzi-results__top">
+      <div class="rzi-eyebrow">Your AI search profile</div>
+      <a class="rzi-results__change" href="#explore-industry">Change details</a>
+    </div>
+    <h2 id="rzc-heading" class="rzi-h2">
+      <span>Your business.</span>
+      <span class="rzi-accent">Measured.</span>
+    </h2>
+    <p class="rzi-lead rzi-results__lead">Five areas the research links to being recommended by AI search, measured on your website, your Google Business Profile and your name around the web.</p>
+    <div class="rzi-chips"><span class="rzi-chip rzi-chip--site" data-rzc-site="">yourbusiness.com</span></div>
+    <p class="rzc-status" data-rzc-status="" role="status" aria-live="polite">Starting…</p>
+    <figure class="rzi-graphic rzc-figure">
+      <div class="rzc-grid">
+        <div data-rzc-chart=""></div>
+        <ul class="rzc-list" data-rzc-list=""></ul>
+      </div>
+      <figcaption class="rzi-note">Scores run from 0 to 100 against the businesses in our study. An area we couldn’t measure is left off the chart rather than shown as zero.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -699,7 +753,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
 <!-- ===================== 5. NOW LET'S CLOSE THE GAP (opens after Reveal) =====================
      Once a visitor has revealed a profile, their industry, market and website (plus any utm_, gclid or
      fbclid tags from the ad they came from) are added to the booking link so your calendar can pre-fill them. -->
-<section class="rzi rzi-review" id="strategy-review" data-rzi-after-reveal="" aria-labelledby="rzi-review-heading">
+<section class="rzi rzi-review" id="strategy-review" data-rzi-after-chart="" aria-labelledby="rzi-review-heading">
   <div class="rzi__container">
     <div class="rzi-review__card">
 
@@ -722,9 +776,9 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
           </div>
           <p class="rzi-report__title">AI Search Growth Plan</p>
           <dl class="rzi-report__meta">
-            <dt>Website</dt><dd data-rzi="website">Your business</dd>
-            <dt>Industry</dt><dd data-rzi="industry">Your industry</dd>
-            <dt>Market</dt><dd data-rzi="market">Your market</dd>
+            <dt>Website</dt><dd data-rzc-field="website">Your business</dd>
+            <dt>City</dt><dd data-rzc-field="city">Your city</dd>
+            <dt>Service</dt><dd data-rzc-field="service">Your service</dd>
           </dl>
           <div class="rzi-report__score">
             <span class="rzi-report__ring">?</span>
@@ -770,7 +824,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
 
       <div class="rzi-review__cta">
         <!-- ============ BOOKING LINK: to change the calendar, replace the URL inside href="..." below ============ -->
-        <a class="rzi-btn" href="https://api.leadconnectorhq.com/widget/booking/xpjuiKjKx1VVtPIoDd6E" data-rzi-link="">Book My Strategy Review <span aria-hidden="true">→</span></a>
+        <a class="rzi-btn" href="https://api.leadconnectorhq.com/widget/booking/xpjuiKjKx1VVtPIoDd6E" data-rzc-link="">Book My Strategy Review <span aria-hidden="true">→</span></a>
         <div>
           <p class="rzi-mono rzi-review__tag">Your business. Your competitors. Your next steps.</p>
         </div>
@@ -911,7 +965,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     return;
   }
 
-  var form = document.querySelector('.rzi-tool');
+  var form = document.querySelector('.rzi-tool:not([data-rzc-form])');
   var selInd = form && form.querySelector('select[name="industry"]');
   var selMkt = form && form.querySelector('select[name="market"]');
   var inWeb = form && form.querySelector('input[name="website"]');
@@ -1135,6 +1189,202 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     setTimeout(initAnim, 1500);
   }
   start();
+})();
+</script>
+<script>
+/* Live AI search profile: posts the form to the platform API, then polls
+   the chart until every area is measured. */
+(function () {
+  var form = document.querySelector('form[data-rzc-form]');
+  if (!form) return;
+  var root = document.documentElement;
+  var endpoint = form.getAttribute('data-endpoint') || '';
+  var sitekey = form.getAttribute('data-sitekey') || '';
+  if (endpoint.indexOf('%%') !== -1) endpoint = '';
+  if (sitekey.indexOf('%%') !== -1) sitekey = '';
+  var err = form.querySelector('.rzi-tool__error');
+  var btn = form.querySelector('button[type="submit"], button');
+  var section = document.getElementById('your-profile');
+  var statusEl = section && section.querySelector('[data-rzc-status]');
+  var chartEl = section && section.querySelector('[data-rzc-chart]');
+  var listEl = section && section.querySelector('[data-rzc-list]');
+  var siteEl = section && section.querySelector('[data-rzc-site]');
+  var link = document.querySelector('[data-rzc-link]');
+  var CONTACT = 'hello@raizvisibility.com';
+  var MESSAGES = {
+    missing_website: 'Please enter your website.',
+    invalid_website: "That website address doesn't look right. Try something like yourbusiness.com.",
+    missing_business_name: 'Please enter your business name.',
+    invalid_business_name: 'Please shorten the business name.',
+    missing_city: 'Please enter your city.',
+    invalid_city: 'Please shorten the city.',
+    missing_service: 'Please enter your main service.',
+    invalid_service: 'Please shorten the service.',
+    bot_check_failed: "The security check didn't go through. Please try again.",
+    rate_limited: "You've run several checks already. Please try again later.",
+    not_enabled: "The live check isn't switched on yet. Please book a review below or email " + CONTACT + '.'
+  };
+  var UNAVAILABLE = "We can't run the check right now. Please try again shortly, or email " + CONTACT + '.';
+  var widget, busy = false, pollTimer = null, tsFailed = false;
+  var POLL_LIMIT = 10 * 60 * 1000;
+  function release() { busy = false; if (btn) btn.disabled = false; }
+
+  function showError(msg) { if (!err) return; err.textContent = msg; err.hidden = !msg; }
+  function val(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? String(el.value || '').trim() : ''; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function host(u) { return u.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, ''); }
+
+  // Turnstile, rendered explicitly and only when a site key is set.
+  if (sitekey) {
+    window.onRzcTurnstile = function () {
+      var box = form.querySelector('[data-turnstile]');
+      if (box && window.turnstile && widget === undefined) {
+        widget = window.turnstile.render(box, { sitekey: sitekey, appearance: 'interaction-only' });
+      }
+    };
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onRzcTurnstile';
+    s.async = true; s.defer = true;
+    s.onerror = function () { tsFailed = true; };
+    document.head.appendChild(s);
+  }
+
+  // Radar of the measured areas only; fewer than three draws no shape.
+  var CX = 160, CY = 150, R = 104;
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function drawChart(axes) {
+    if (!chartEl) return;
+    var m = axes.filter(function (a) { return a.measured; });
+    var n = axes.length;
+    function pt(i, r) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; }
+    var s = '<svg class="rzi-radar" viewBox="-24 4 368 296" role="img" aria-label="Your AI search profile across ' + n + ' areas.">';
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      s += '<polygon class="rzi-radar__ring" points="' + axes.map(function (_, i) { var p = pt(i, R * f); return f1(p[0]) + ',' + f1(p[1]); }).join(' ') + '"/>';
+    });
+    axes.forEach(function (a, i) {
+      var p = pt(i, R), lp = pt(i, R + 18);
+      var anchor = Math.abs(lp[0] - CX) < 4 ? 'middle' : (lp[0] > CX ? 'start' : 'end');
+      s += '<line class="rzi-radar__axis" x1="' + CX + '" y1="' + CY + '" x2="' + f1(p[0]) + '" y2="' + f1(p[1]) + '"/>';
+      s += '<text class="rzi-radar__label" x="' + f1(lp[0]) + '" y="' + f1(lp[1] + 4) + '" text-anchor="' + anchor + '">' + esc(a.label) + '</text>';
+    });
+    if (m.length >= 3) {
+      var pts = [], dots = '';
+      axes.forEach(function (a, i) {
+        if (!a.measured) return;
+        var p = pt(i, R * Math.max(0, Math.min(100, a.score || 0)) / 100);
+        pts.push(f1(p[0]) + ',' + f1(p[1]));
+        dots += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="4"/>';
+      });
+      s += '<g class="rzi-radar__shape" style="--c:#C8F25A"><polygon points="' + pts.join(' ') + '"/>' + dots + '</g>';
+    } else {
+      axes.forEach(function (a, i) {
+        if (!a.measured) return;
+        var p = pt(i, R * Math.max(0, Math.min(100, a.score || 0)) / 100);
+        s += '<g class="rzi-radar__shape" style="--c:#C8F25A"><circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="5"/></g>';
+      });
+    }
+    chartEl.innerHTML = s + '</svg>';
+    var g = chartEl.closest('.rzi-graphic'); if (g) g.classList.add('rz-in');
+  }
+
+  function drawList(axes) {
+    if (!listEl) return;
+    listEl.innerHTML = axes.map(function (a) {
+      var cls = 'rzc-item', band, score = '';
+      if (a.pending) { cls += ' is-pending'; band = 'Measuring'; }
+      else if (a.measured) {
+        band = a.band || '';
+        score = Math.round(a.score || 0);
+        if (band === 'Strong') cls += ' is-band-strong';
+        if (band === 'Falling short') cls += ' is-band-short';
+      } else { cls += ' is-unmeasured'; band = 'Not measured'; }
+      return '<li class="' + cls + '"><span class="rzc-item__name">' + esc(a.label) + '</span>' +
+        '<span class="rzc-item__band">' + esc(band) + (score !== '' ? ' · ' + score : '') + '</span>' +
+        '<span class="rzc-item__bar" aria-hidden="true"><i style="--v:' + (a.measured ? score : 0) + '"></i></span></li>';
+    }).join('');
+  }
+
+  function setStatus(t) { if (statusEl) statusEl.textContent = t; }
+
+  function render(d) {
+    var axes = d.axes || [];
+    drawChart(axes);
+    drawList(axes);
+    var done = axes.filter(function (a) { return !a.pending; }).length;
+    if (d.status === 'complete') setStatus(d.measured ? 'Done. ' + d.measured + ' of ' + axes.length + ' areas measured.' : "Done, but we couldn't measure your site this time.");
+    else if (d.status === 'failed') setStatus("We couldn't finish every check. Here's what we measured.");
+    else setStatus('Measuring your business… ' + done + ' of ' + axes.length + ' areas in.');
+  }
+
+  function poll(id, started) {
+    fetch(endpoint + '/' + encodeURIComponent(id), { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (d) {
+        render(d);
+        if (d.status === 'complete' || d.status === 'failed') { release(); return; }
+        if (Date.now() - started > POLL_LIMIT) { setStatus('This is taking longer than usual. Please try again in a few minutes.'); release(); return; }
+        pollTimer = setTimeout(function () { poll(id, started); }, 2000);
+      })
+      .catch(function () {
+        if (Date.now() - started > POLL_LIMIT) { setStatus("We lost touch with the check. Please try again in a few minutes."); release(); return; }
+        pollTimer = setTimeout(function () { poll(id, started); }, 4000);
+      });
+  }
+
+  function fill(data) {
+    if (siteEl) siteEl.textContent = host(data.website);
+    ['website', 'city', 'service'].forEach(function (k) {
+      document.querySelectorAll('[data-rzc-field="' + k + '"]').forEach(function (el) { el.textContent = k === 'website' ? host(data.website) : data[k]; });
+    });
+    if (link) {
+      try {
+        var u = new URL(link.href);
+        ['website', 'business_name', 'city', 'service'].forEach(function (k) { u.searchParams.set(k, data[k]); });
+        var q = new URLSearchParams(location.search);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach(function (k) { if (q.get(k)) u.searchParams.set(k, q.get(k)); });
+        link.href = u.toString();
+      } catch (e) {}
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    showError('');
+    if (form.querySelector('[name="fax"]') && val('fax')) return;
+    var data = { website: val('website'), business_name: val('business_name'), city: val('city'), service: val('service') };
+    for (var k in data) { if (!data[k]) { showError('Please fill in all four fields to continue.'); return; } }
+    if (!endpoint) { showError(MESSAGES.not_enabled); return; }
+    var token = widget !== undefined && window.turnstile ? window.turnstile.getResponse(widget) : undefined;
+    if (sitekey && !token) {
+      showError(tsFailed || !window.turnstile
+        ? "The security check couldn't load. Please allow challenges.cloudflare.com or try another browser, or email " + CONTACT + '.'
+        : 'One moment while we run a quick security check, then try again.');
+      return;
+    }
+    busy = true; if (btn) btn.disabled = true;
+    var body = Object.assign({}, data, { turnstile_token: token || '', fax: '' });
+    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; });
+      })
+      .then(function (res) {
+        if (!res.ok) {
+          var code = res.j && typeof res.j.detail === 'string' ? res.j.detail : '';
+          throw new Error(MESSAGES[code] || (res.status >= 500 ? UNAVAILABLE : "Sorry, that didn't go through. Please try again, or email " + CONTACT + '.'));
+        }
+        if (res.j.status === 'unavailable') throw new Error(UNAVAILABLE);
+        fill(data);
+        root.classList.add('rz-chart');
+        if (pollTimer) clearTimeout(pollTimer);
+        setStatus('Starting…');
+        if (res.j.row) render(res.j.row);
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        poll(res.j.id, Date.now());
+      })
+      .catch(function (ex) { release(); showError(ex.message || UNAVAILABLE); })
+      .then(function () { if (widget !== undefined && window.turnstile) window.turnstile.reset(widget); });
+  });
 })();
 </script>
 <!-- ===== END RAIZ SECTION 6 ===== -->
