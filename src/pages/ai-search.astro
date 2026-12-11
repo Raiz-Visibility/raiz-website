@@ -1,8 +1,37 @@
 ---
-import Base from '../layouts/Base.astro';
-import AiSearchBody from '../components/AiSearchBody.astro';
+// The AI Search Divide research briefing, ported from the original funnel page.
+// Each section is a self-contained HTML/CSS/JS block in src/ai-search/, kept verbatim.
+import hero from '../ai-search/1-hero.html?raw';
+import video from '../ai-search/2-video.html?raw';
+import shift from '../ai-search/3-shift.html?raw';
+import divide from '../ai-search/4-divide.html?raw';
+import tool from '../ai-search/5-industry-tool.html?raw';
+
+const title = 'The AI Search Divide — Raiz Visibility';
+const description = 'A research briefing from Raiz: across 10,000+ businesses and 150M data points, what separates businesses AI recommends from those it overlooks.';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const blocks = [hero, video, shift, divide, tool];
 ---
-<Base title="The AI Search Divide" description="A research briefing from Raiz: across 10,000+ businesses and 150M data points, what separates businesses AI recommends from those it overlooks.">
-  <div slot="desktop"><AiSearchBody /></div>
-  <div slot="mobile"><AiSearchBody mobile /></div>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
+    <style is:global>
+      html, body { margin: 0; padding: 0; }
+      *, *::before, *::after { box-sizing: border-box; }
+    </style>
+  </head>
+  <body>
+    <main>
+      {blocks.map((html) => <Fragment set:html={html} />)}
+    </main>
+  </body>
+</html>

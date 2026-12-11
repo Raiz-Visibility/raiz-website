@@ -1,0 +1,638 @@
+<!-- ===== RAIZ HERO: SEARCH IS CHANGING (AI search animation inside the rectangle) ===== -->
+<!-- Paste into a GoHighLevel Custom HTML/JS element -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+
+<style>
+.ep-hero{
+  /* ========== EDIT THESE ========== */
+  --ep-bg:#F1EDE4;
+  --ep-ink:#0E0E10;
+  --ep-muted:#5B5B5F;
+  --ep-accent:#FF4B2B;
+  --ep-dot:#D9D3C5;
+
+  --card-w:520px;          /* center rectangle width */
+  --card-h:280px;          /* center rectangle height */
+  --chat-type-speed:1;     /* typing speed: 1 = normal, 2 = twice as fast (number only) */
+  --chat-hold:3.2;         /* seconds each finished answer stays on screen (number only) */
+  --card-radius:15px;      /* rounded corners */
+
+  --ring-gap:20px;         /* padding between the rectangle and the scrolling text */
+  --ring-font-size:13px;   /* scrolling text size */
+  --ring-color:#0E0E10;
+  --ring-tracking:0.25;    /* letter spacing in em (number only) */
+  --ring-speed:42;         /* pixels per second (number only) */
+  --ring-direction:1;      /* 1 = clockwise, -1 = counterclockwise */
+
+  --headline-size:190px;   /* max size of "Search is" / "changing." */
+  --headline-fit:3.45;     /* width of the longest headline line in em, keeps it on one line (number only) */
+  --sub-size:24px;         /* subheadline */
+  --small-size:15px;       /* small subheadline */
+  --slide-seconds:4;       /* time per popup pair (number only) */
+
+  --stat-num-size:20px;    /* popup number */
+  --stat-label-size:11.5px;/* popup label */
+  --stat-max-width:210px;  /* popup width before the label wraps */
+  --stat-gap:56px;         /* space between the rectangle and the popups beside it */
+  --hero-min-height:100vh;
+  /* ================================ */
+
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  min-height:max(760px, var(--hero-min-height));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px 20px 24px;
+  background:var(--ep-bg);
+  color:var(--ep-ink);
+  font-family:'Geist', system-ui, sans-serif;
+  overflow:hidden;
+  container-type:inline-size;
+  -webkit-font-smoothing:antialiased;
+}
+.ep-hero *, .ep-hero *::before, .ep-hero *::after{ box-sizing:border-box; }
+.ep-hero .ep-vh{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* Headline + rectangle, stacked */
+.ep-hero .ep-row{ flex:1 1 auto; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; }
+.ep-hero .ep-word{
+  display:block; margin:0;
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:min(var(--headline-size), calc((100vw - 40px) / var(--headline-fit)));
+  font-size:min(var(--headline-size), calc(100cqw / var(--headline-fit)));
+  font-weight:800;
+  font-stretch:75%;
+  font-variation-settings:"opsz" 96, "wdth" 75, "wght" 800;
+  letter-spacing:-0.02em;
+  line-height:0.86;
+  text-transform:uppercase;
+  white-space:nowrap;
+  color:var(--ep-ink);
+}
+
+/* Center rectangle */
+.ep-hero .ep-stage{
+  position:relative; flex:0 0 auto;
+  width:var(--card-w); height:var(--card-h);
+  margin:calc(var(--ring-gap) + var(--ring-font-size) * 1.4);
+}
+.ep-hero .ep-probe{ position:absolute; left:0; top:0; width:var(--ring-gap); height:0; visibility:hidden; pointer-events:none; }
+.ep-hero .ep-base{ position:absolute; inset:0; border-radius:var(--card-radius); background:var(--ep-ink); }
+
+/* Scrolling text around the rectangle */
+.ep-hero .ep-ring{ position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:0; }
+.ep-hero .ep-ring text{
+  font-family:'Geist Mono', ui-monospace, monospace;
+  font-size:var(--ring-font-size);
+  font-weight:400;
+  fill:var(--ring-color);
+  -webkit-user-select:none; user-select:none;
+}
+
+/* AI search animation inside the rectangle */
+.ep-hero .ep-chat{
+  position:absolute; inset:0; z-index:1;
+  display:flex; flex-direction:column;
+  border-radius:var(--card-radius);
+  overflow:hidden;
+  background:var(--ep-ink);
+  color:var(--ep-bg);
+  text-align:left;
+}
+.ep-hero .ep-c-bar{
+  flex:0 0 auto;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:8px 14px;
+  border-bottom:1px solid rgba(241,237,228,.1);
+  font-family:'Geist Mono', ui-monospace, monospace;
+  font-size:9.5px; letter-spacing:0.08em; text-transform:uppercase;
+  color:#A3A3AB;
+}
+.ep-hero .ep-c-brand, .ep-hero .ep-c-live{ display:flex; align-items:center; gap:7px; }
+.ep-hero .ep-c-brand::before{ content:""; width:8px; height:8px; border:1.5px solid var(--ep-accent); border-radius:50%; }
+.ep-hero .ep-c-live::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--ep-accent); animation:ep-c-pulse 1.6s ease-in-out infinite; }
+.ep-hero .ep-c-body{ flex:1 1 auto; min-height:0; overflow:hidden; padding:11px 14px 4px; }
+.ep-hero .ep-c-thread{ transition:opacity .4s ease; }
+.ep-hero .ep-c-thread.is-clearing{ opacity:0; }
+.ep-hero .ep-c-thread:empty{ height:100%; display:flex; align-items:center; justify-content:center; }
+.ep-hero .ep-c-thread:empty::before{
+  content:attr(data-empty);
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:22px; font-weight:700; font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 700;
+  letter-spacing:-0.01em; color:#77777D;
+  animation:ep-c-fade .5s ease both;
+}
+@keyframes ep-c-fade{ from{ opacity:0; } }
+.ep-hero .ep-c-anim{ opacity:0; transform:translateY(6px); transition:opacity .4s ease, transform .5s cubic-bezier(.22,1,.36,1); }
+.ep-hero .ep-c-anim.is-in{ opacity:1; transform:none; }
+.ep-hero .ep-c-q{
+  width:fit-content; max-width:86%;
+  margin-left:auto;
+  padding:6px 11px;
+  border-radius:13px 13px 3px 13px;
+  background:var(--ep-bg); color:var(--ep-ink);
+  font-size:12.5px; font-weight:500; line-height:1.35; letter-spacing:-0.01em;
+}
+.ep-hero .ep-c-status{
+  margin-top:8px; display:flex; align-items:center; gap:6px;
+  font-family:'Geist Mono', ui-monospace, monospace;
+  font-size:9.5px; letter-spacing:0.08em; text-transform:uppercase; color:#A3A3AB;
+}
+.ep-hero .ep-c-spin{ width:10px; height:10px; border-radius:50%; border:1.5px solid rgba(241,237,228,.2); border-top-color:var(--ep-accent); animation:ep-c-spin .8s linear infinite; }
+.ep-hero .ep-c-check{ position:relative; width:10px; height:10px; border-radius:50%; background:var(--ep-accent); }
+.ep-hero .ep-c-check::after{ content:""; position:absolute; left:3.4px; top:1.6px; width:2.5px; height:5px; border:solid #fff; border-width:0 1.3px 1.3px 0; transform:rotate(45deg); }
+.ep-hero .ep-c-list{ list-style:none; margin:7px 0 0; padding:0; }
+.ep-hero .ep-c-item{ display:flex; align-items:baseline; gap:9px; padding:5px 0; border-top:1px solid rgba(241,237,228,.08); }
+.ep-hero .ep-c-rank{
+  flex:0 0 auto; width:18px;
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:15px; font-weight:800; font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 800;
+  line-height:1; color:var(--ep-bg);
+}
+.ep-hero .ep-c-main{ flex:1 1 auto; min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:8px; row-gap:1px; }
+.ep-hero .ep-c-name{ font-size:12.5px; font-weight:600; color:#fff; white-space:nowrap; }
+.ep-hero .ep-c-tag{
+  padding:1px 6px; border:1px solid var(--ep-accent); border-radius:999px;
+  font-family:'Geist Mono', ui-monospace, monospace; font-size:8px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ep-accent); white-space:nowrap;
+}
+.ep-hero .ep-c-why{ flex:1 1 140px; min-width:0; font-size:11px; color:#A3A3AB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ep-hero .ep-c-you{
+  margin-top:6px;
+  display:flex; align-items:center; gap:9px;
+  padding:6px 10px;
+  border:1px dashed rgba(255,75,43,.7);
+  border-radius:9px;
+  background:rgba(255,75,43,.1);
+  font-size:12px; line-height:1.3;
+}
+.ep-hero .ep-c-you-dot{ flex:0 0 auto; width:7px; height:7px; border-radius:50%; background:var(--ep-accent); box-shadow:0 0 0 3px rgba(255,75,43,.22); }
+.ep-hero .ep-c-you strong{ font-weight:600; color:#fff; }
+.ep-hero .ep-c-you span{ color:var(--ep-accent); }
+.ep-hero .ep-c-you.is-in{ animation:ep-c-nudge .6s .1s ease; }
+.ep-hero .ep-c-input{
+  flex:0 0 auto;
+  display:flex; align-items:center; gap:8px;
+  margin:4px 10px 10px;
+  padding:4px 4px 4px 12px;
+  border:1px solid rgba(241,237,228,.12);
+  border-radius:999px;
+  background:#1B1B1F;
+}
+.ep-hero .ep-c-field{ flex:1 1 auto; min-width:0; display:flex; align-items:center; font-size:12px; line-height:1.4; color:var(--ep-bg); white-space:nowrap; overflow:hidden; }
+.ep-hero .ep-c-typed{ min-width:0; overflow:hidden; display:flex; justify-content:flex-end; }
+.ep-hero .ep-c-caret{ flex:0 0 auto; width:1.5px; height:1.1em; margin-left:1px; background:var(--ep-bg); animation:ep-c-blink 1s steps(1) infinite; }
+.ep-hero .ep-c-ph{ margin-left:5px; color:#77777D; }
+.ep-hero .ep-c-field.is-typing .ep-c-ph{ display:none; }
+.ep-hero .ep-c-send{ flex:0 0 auto; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--ep-accent); color:#fff; transition:transform .2s ease; }
+.ep-hero .ep-c-send svg{ width:12px; height:12px; }
+.ep-hero .ep-c-send.is-sending{ transform:scale(.86); }
+@keyframes ep-c-spin{ to{ transform:rotate(360deg); } }
+@keyframes ep-c-blink{ 50%{ opacity:0; } }
+@keyframes ep-c-pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+@keyframes ep-c-nudge{ 0%,100%{ transform:none; } 30%{ transform:translateX(-3px); } 60%{ transform:translateX(2px); } }
+
+/* Stat popups rotate beside the rectangle */
+.ep-hero .ep-slide{ position:absolute; inset:0; z-index:2; pointer-events:none; }
+.ep-hero .ep-slide.is-active{ z-index:3; pointer-events:auto; }
+
+/* Stat popups: fade out fast, fade back in, dark card a beat later */
+.ep-hero .ep-stat{
+  position:absolute; z-index:3;
+  display:flex; flex-direction:column; gap:0;
+  padding:7px 11px;
+  border-radius:10px;
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.45);
+  width:max-content; max-width:var(--stat-max-width);
+  opacity:0; transform:translateY(4px);
+  transition:opacity .35s ease, transform .35s ease;
+}
+.ep-hero .ep-slide.is-active .ep-stat{
+  opacity:1; transform:none;
+  transition:opacity .8s ease .45s, transform .9s cubic-bezier(.22,1,.36,1) .45s;
+}
+.ep-hero .ep-slide.is-active .ep-stat--dark{ transition-delay:.7s; }
+.ep-hero .ep-stat--light{ background:#fff; top:var(--stat1-top, 12%); right:calc(100% + var(--stat-gap)); }
+.ep-hero .ep-stat--dark{ background:var(--ep-ink); bottom:var(--stat2-bottom, 12%); left:calc(100% + var(--stat-gap)); box-shadow:0 14px 30px -18px rgba(0,0,0,.45), 0 0 0 1px rgba(241,237,228,.08); }
+.ep-hero .ep-num{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:var(--stat-num-size); font-weight:600;
+  font-variation-settings:"opsz" 20, "wdth" 100, "wght" 600;
+  letter-spacing:-0.03em; line-height:1.1;
+  color:var(--ep-ink);
+}
+.ep-hero .ep-label{ font-family:'Geist', sans-serif; font-size:var(--stat-label-size); line-height:1.35; color:var(--ep-muted); }
+.ep-hero .ep-stat--dark .ep-num{ color:#fff; }
+.ep-hero .ep-stat--dark .ep-label{ color:#B5B5BB; }
+
+/* Slide indicators */
+.ep-hero .ep-dots{ display:flex; justify-content:center; gap:6px; margin:8px 0 18px; }
+.ep-hero .ep-dot{ width:34px; height:6px; padding:0; border:0; border-radius:99px; background:var(--ep-dot); cursor:pointer; transition:background-color .3s ease; }
+.ep-hero .ep-dot.is-active{ background:var(--ep-ink); }
+
+/* Bottom bar */
+.ep-hero .ep-bottom{
+  width:100%; max-width:1290px;
+  display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+  padding-top:20px;
+  border-top:1px solid rgba(14,14,16,.12);
+}
+.ep-hero .ep-copy{ max-width:720px; }
+.ep-hero .ep-sub{
+  margin:0;
+  font-family:'Geist', sans-serif;
+  font-size:var(--sub-size); font-weight:500;
+  letter-spacing:-0.02em; line-height:1.2;
+  color:var(--ep-ink);
+}
+.ep-hero .ep-sub-q{ display:block; margin-top:4px; }
+.ep-hero .ep-small{
+  margin:8px 0 0;
+  font-family:'Geist', sans-serif;
+  font-size:var(--small-size); font-weight:400;
+  line-height:1.4;
+  color:var(--ep-muted);
+}
+.ep-hero .ep-ctas{ display:flex; flex-wrap:wrap; gap:8px; flex:0 0 auto; }
+.ep-hero .ep-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  height:48px; padding:0 22px;
+  border-radius:999px;
+  font-family:'Geist', sans-serif; font-size:15px; font-weight:500; line-height:1;
+  text-decoration:none; white-space:nowrap;
+  transition:transform .2s ease, background-color .2s ease, color .2s ease;
+}
+.ep-hero .ep-btn:hover{ transform:translateY(-1px); }
+.ep-hero .ep-btn--primary{ background:var(--ep-accent); color:#fff; border:1px solid var(--ep-accent); }
+.ep-hero .ep-btn--ghost{ background:transparent; color:var(--ep-ink); border:1px solid var(--ep-ink); }
+.ep-hero .ep-btn--ghost:hover{ background:var(--ep-ink); color:#fff; }
+
+/* Tablet */
+@media (max-width:1199px){
+  .ep-hero{ --headline-size:150px; --sub-size:22px; --card-w:400px; --card-h:296px; --stat-max-width:140px; --stat-gap:40px; }
+}
+/* Mobile */
+@media (max-width:809px){
+  .ep-hero{ --headline-size:116px; --sub-size:19px; --small-size:14px; --card-w:264px; --card-h:344px; }
+  /* no room beside the rectangle on phones, so the popups and their dots step aside for the animation */
+  .ep-hero .ep-slide, .ep-hero .ep-dots{ display:none; }
+  .ep-hero .ep-bottom{ margin-top:14px; }
+  .ep-hero .ep-c-body{ padding:9px 12px 3px; }
+  .ep-hero .ep-c-status{ margin-top:6px; }
+  .ep-hero .ep-c-list{ margin-top:5px; }
+  .ep-hero .ep-c-item{ padding:4px 0 5px; }
+  .ep-hero .ep-c-you{ margin-top:5px; }
+  .ep-hero .ep-c-thread:empty::before{ font-size:19px; }
+  .ep-hero .ep-c-why{ flex-basis:100%; }
+  .ep-hero .ep-c-you{ flex-wrap:wrap; }
+  .ep-hero .ep-c-you span{ display:block; }
+  .ep-hero .ep-bottom{ flex-direction:column; align-items:flex-start; gap:20px; }
+  .ep-hero .ep-ctas{ width:100%; }
+  .ep-hero .ep-btn{ flex:1 1 auto; }
+}
+.ep-hero.ep-noanim .ep-stat{ transition:none !important; }
+.ep-hero:not([data-ep-ready]) .ep-stat{ opacity:0; transition:none; }
+@media (prefers-reduced-motion:reduce){
+  .ep-hero .ep-stat, .ep-hero .ep-c-anim, .ep-hero .ep-c-thread{ transition:none; }
+  .ep-hero .ep-c-spin, .ep-hero .ep-c-caret, .ep-hero .ep-c-live::before, .ep-hero .ep-c-you.is-in{ animation:none; }
+}
+</style>
+
+<section class="ep-hero" data-you="Your business" data-you-status="Not mentioned in this answer">
+  <h1 class="ep-vh">Search is changing.</h1>
+  <p class="ep-vh">Animation: a customer asks an AI assistant for the best business in their city. The AI recommends three competitors. Your business is not mentioned.</p>
+
+  <div class="ep-row">
+    <span class="ep-word" aria-hidden="true">Search is</span>
+
+    <div class="ep-stage">
+      <span class="ep-probe"></span>
+      <div class="ep-base"></div>
+
+      <!-- Edit the scrolling text in data-text. Keep the trailing space. -->
+      <svg class="ep-ring" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-text="AI SEARCH ✳︎ BE FOUND ✳︎ BE RECOMMENDED ✳︎ CUSTOMER DISCOVERY ✳︎ GOOGLE AI OVERVIEWS ✳︎ CHATGPT ✳︎ BRAND VISIBILITY ✳︎ THE NEXT ERA OF SEARCH ✳︎ ">
+        <defs><path id="ep-ring-path" d="M0 0"></path></defs>
+        <text><textPath xlink:href="#ep-ring-path" lengthAdjust="spacing"></textPath></text>
+      </svg>
+
+      <!-- AI search animation (edit the conversations in .ep-c-data below) -->
+      <div class="ep-chat" aria-hidden="true">
+        <div class="ep-c-bar"><span class="ep-c-brand">AI assistant</span><span class="ep-c-live">Simulation</span></div>
+        <div class="ep-c-body"><div class="ep-c-thread" data-empty="What can I help you find?"></div></div>
+        <div class="ep-c-input">
+          <span class="ep-c-field"><span class="ep-c-typed"></span><span class="ep-c-caret"></span><span class="ep-c-ph">Ask anything</span></span>
+          <span class="ep-c-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span>
+        </div>
+      </div>
+
+      <!-- Stat popups, slide 1 -->
+      <div class="ep-slide is-active">
+        <div class="ep-stat ep-stat--light"><span class="ep-num">2.5B+</span><span class="ep-label">monthly Google AI Overviews users</span></div>
+        <div class="ep-stat ep-stat--dark"><span class="ep-num">77%</span><span class="ep-label">of surveyed AI users combine AI with traditional search</span></div>
+      </div>
+      <!-- Stat popups, slide 2 -->
+      <div class="ep-slide">
+        <div class="ep-stat ep-stat--light"><span class="ep-num">57%</span><span class="ep-label">of surveyed AI users use it to narrow their options</span></div>
+        <div class="ep-stat ep-stat--dark"><span class="ep-num">59%</span><span class="ep-label">of surveyed AI shoppers would switch brands based on an AI recommendation</span></div>
+      </div>
+
+      <!--
+        EDIT THE CONVERSATIONS HERE. Each block is one question and answer; they play in order and loop.
+        data-query = what the customer types, data-sources = number in "Reviewed __ sources".
+        Each <p data-name="..."> is one recommended business (keep the reason short). data-tag is optional.
+      -->
+      <div class="ep-c-data" hidden="">
+        <div data-query="Who’s the best personal injury law firm in Philadelphia?" data-sources="31">
+          <p data-name="Competitor A" data-tag="Top pick">4.9 rating, 380+ reviews</p>
+          <p data-name="Competitor B">Known for large settlements</p>
+          <p data-name="Competitor C">Fast local response times</p>
+        </div>
+        <div data-query="Which roofing company should I hire in Denver?" data-sources="24">
+          <p data-name="Competitor A" data-tag="Top pick">Storm damage and insurance claims</p>
+          <p data-name="Competitor B">Clear quotes, lifetime warranty</p>
+          <p data-name="Competitor C">On-time, clean installs</p>
+        </div>
+        <div data-query="What’s the best family dentist near Austin, TX?" data-sources="27">
+          <p data-name="Competitor A" data-tag="Top pick">Great with kids, evening hours</p>
+          <p data-name="Competitor B">Same-day crowns, strong reviews</p>
+          <p data-name="Competitor C">Takes most insurance plans</p>
+        </div>
+        <div data-query="Best HVAC company in Phoenix for a new AC install?" data-sources="22">
+          <p data-name="Competitor A" data-tag="Top pick">Fast summer scheduling</p>
+          <p data-name="Competitor B">High-efficiency systems</p>
+          <p data-name="Competitor C">Friendly techs, follow-up service</p>
+        </div>
+      </div>
+    </div>
+
+    <span class="ep-word" aria-hidden="true">changing.</span>
+  </div>
+
+  <div class="ep-dots"></div>
+
+  <div class="ep-bottom">
+    <div class="ep-copy">
+      <p class="ep-sub">Customers aren’t just searching for businesses anymore. They’re asking AI who to trust, compare and choose. <span class="ep-sub-q">The way your next customer finds you may already be changing.</span></p>
+      <p class="ep-small">Backed by research across 10,000+ businesses and 150M data points.</p>
+    </div>
+    <div class="ep-ctas">
+      <a class="ep-btn ep-btn--primary" href="#ai-search-divide">Explore your industry <span aria-hidden="true">→</span></a>
+      <a class="ep-btn ep-btn--ghost" href="#whats-changing">See what’s changing <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  function initHero(hero) {
+    if (hero.getAttribute('data-ep-ready')) return;
+    hero.setAttribute('data-ep-ready', '1');
+
+    var stage = hero.querySelector('.ep-stage');
+    var probe = hero.querySelector('.ep-probe');
+    var frame = hero.querySelector('.ep-base');
+    var svg = hero.querySelector('.ep-ring');
+    var path = svg.querySelector('path');
+    var text = svg.querySelector('text');
+    var tp = svg.querySelector('textPath');
+    var NBSP = String.fromCharCode(160), VS15 = String.fromCharCode(0xFE0E);
+    var phrase = (svg.getAttribute('data-text') || '').replace(/ /g, NBSP);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var loopLen = 0;
+
+    var id = 'ep-ring-path-' + Math.random().toString(36).slice(2, 8);
+    path.id = id;
+    tp.setAttribute('href', '#' + id);
+    tp.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#' + id);
+
+    function num(name, fallback) {
+      var v = parseFloat(getComputedStyle(hero).getPropertyValue(name));
+      return isNaN(v) ? fallback : v;
+    }
+
+    /* Draw the rounded-rectangle path (traced twice) and fill it with text */
+    function buildRing() {
+      var w = stage.offsetWidth, h = stage.offsetHeight;
+      if (!w || !h || !phrase) return;
+      var g = probe.offsetWidth;
+      var r = parseFloat(getComputedStyle(frame).borderTopLeftRadius) || 0;
+      var x0 = -g, y0 = -g, x1 = w + g, y1 = h + g;
+      var R = Math.min(r + g, (x1 - x0) / 2, (y1 - y0) / 2);
+      var a = ' A' + R + ' ' + R + ' 0 0 1 ';
+      var lap = ' H' + (x1 - R) + a + x1 + ' ' + (y0 + R) +
+                ' V' + (y1 - R) + a + (x1 - R) + ' ' + y1 +
+                ' H' + (x0 + R) + a + x0 + ' ' + (y1 - R) +
+                ' V' + (y0 + R) + a + (x0 + R) + ' ' + y0;
+      path.setAttribute('d', 'M' + (x0 + R) + ' ' + y0 + lap + lap);
+      loopLen = path.getTotalLength() / 2;
+
+      tp.removeAttribute('textLength');
+      text.style.fontSize = '';
+      tp.textContent = phrase;
+      var unit = text.getComputedTextLength();
+      if (!unit) return;
+      var fs = parseFloat(getComputedStyle(text).fontSize) || 13;
+      var chars = phrase.split(VS15).join('').length;
+      var natural = unit + chars * fs * num('--ring-tracking', 0.25);
+      var reps = Math.max(1, Math.round(loopLen / natural));
+      /* If the words will not fit around the rectangle, shrink the text just enough */
+      if (reps * unit > loopLen) text.style.fontSize = (fs * loopLen / (reps * unit) * 0.98) + 'px';
+      tp.textContent = new Array(reps + 1).join(phrase);
+      tp.setAttribute('textLength', loopLen);
+    }
+
+    var queued = false;
+    function rebuild() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; buildRing(); });
+    }
+
+    buildRing();
+    if (document.fonts) {
+      document.fonts.ready.then(rebuild);
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', rebuild);
+    }
+    window.addEventListener('load', rebuild);
+    if (window.ResizeObserver) new ResizeObserver(rebuild).observe(stage);
+    else window.addEventListener('resize', rebuild);
+
+    /* Move the text around the rectangle */
+    if (!reduce) {
+      var tick = function (t) {
+        if (loopLen) {
+          var speed = num('--ring-speed', 42);
+          var off = (t / 1000 * speed) % loopLen;
+          tp.setAttribute('startOffset', num('--ring-direction', 1) < 0 ? loopLen - off : off);
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    /* AI search animation inside the rectangle */
+    initChat(hero, reduce, num);
+
+    /* Stat popup rotation + indicators */
+    var slides = hero.querySelectorAll('.ep-slide');
+    var dotsWrap = hero.querySelector('.ep-dots');
+    var dots = [];
+    var current = 0, timer = null;
+    if (!slides.length) return;
+
+    for (var i = 0; i < slides.length; i++) {
+      if (slides[i].classList.contains('is-active')) current = i;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ep-dot';
+      b.setAttribute('aria-label', 'Show slide ' + (i + 1));
+      (function (k) { b.addEventListener('click', function () { show(k); restart(); }); })(i);
+      if (dotsWrap) dotsWrap.appendChild(b);
+      dots.push(b);
+    }
+
+    function show(k) {
+      for (var j = 0; j < slides.length; j++) {
+        slides[j].classList.remove('is-active');
+        dots[j].classList.remove('is-active');
+      }
+      current = (k + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+      dots[current].classList.add('is-active');
+    }
+    function restart() {
+      clearInterval(timer);
+      if (slides.length > 1) timer = setInterval(function () { show(current + 1); }, num('--slide-seconds', 4) * 1000);
+    }
+    /* start hidden, then fade the first slide in */
+    hero.classList.add('ep-noanim');
+    for (var j = 0; j < slides.length; j++) slides[j].classList.remove('is-active');
+    void hero.offsetWidth;
+    hero.classList.remove('ep-noanim');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { show(current); restart(); }); });
+  }
+
+  function initChat(hero, reduce, num) {
+    var chat = hero.querySelector('.ep-chat');
+    if (!chat) return;
+    var thread = chat.querySelector('.ep-c-thread');
+    var field = chat.querySelector('.ep-c-field');
+    var typed = chat.querySelector('.ep-c-typed');
+    var send = chat.querySelector('.ep-c-send');
+    var youLabel = hero.getAttribute('data-you') || 'Your business';
+    var youStatus = hero.getAttribute('data-you-status') || 'Not mentioned in this answer';
+    var convos = [].map.call(hero.querySelectorAll('.ep-c-data > [data-query]'), function (d) {
+      return {
+        q: d.getAttribute('data-query'),
+        sources: d.getAttribute('data-sources') || '20',
+        items: [].map.call(d.querySelectorAll('[data-name]'), function (p) {
+          return { name: p.getAttribute('data-name'), tag: p.getAttribute('data-tag') || '', why: p.textContent.trim() };
+        })
+      };
+    });
+    if (!convos.length) return;
+
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function build(c) {
+      var p = {};
+      p.q = el('div', 'ep-c-q ep-c-anim', c.q);
+      p.status = el('div', 'ep-c-status ep-c-anim');
+      p.icon = el('span', 'ep-c-spin');
+      p.text = el('span', null, 'Searching the web...');
+      p.status.appendChild(p.icon); p.status.appendChild(p.text);
+      p.list = el('ol', 'ep-c-list');
+      p.items = c.items.map(function (it, i) {
+        var li = el('li', 'ep-c-item ep-c-anim');
+        li.appendChild(el('span', 'ep-c-rank', '0' + (i + 1)));
+        var m = el('div', 'ep-c-main');
+        m.appendChild(el('span', 'ep-c-name', it.name));
+        if (it.tag) m.appendChild(el('span', 'ep-c-tag', it.tag));
+        m.appendChild(el('span', 'ep-c-why', it.why));
+        li.appendChild(m);
+        p.list.appendChild(li);
+        return li;
+      });
+      p.you = el('div', 'ep-c-you ep-c-anim');
+      p.you.appendChild(el('span', 'ep-c-you-dot'));
+      var yb = el('div');
+      yb.appendChild(el('strong', null, youLabel + ' '));
+      yb.appendChild(el('span', null, youStatus));
+      p.you.appendChild(yb);
+      return p;
+    }
+    function mount(p) { [p.q, p.status, p.list, p.you].forEach(function (n) { thread.appendChild(n); }); }
+    function done(p, c) {
+      p.icon.className = 'ep-c-check';
+      p.text.textContent = 'Reviewed ' + c.sources + ' sources';
+      [p.q, p.status, p.you].concat(p.items).forEach(function (n) { n.classList.add('is-in'); });
+    }
+
+    if (reduce) { var still = build(convos[0]); mount(still); done(still, convos[0]); return; }
+
+    /* only run while the hero is on screen */
+    var visible = !('IntersectionObserver' in window), waiters = [];
+    if (!visible) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) waiters.splice(0).forEach(function (f) { f(); });
+      }, { threshold: 0.2 }).observe(chat);
+    }
+    function wait(ms) {
+      var gate = visible ? Promise.resolve() : new Promise(function (r) { waiters.push(r); });
+      return gate.then(function () { return new Promise(function (r) { setTimeout(r, ms); }); });
+    }
+
+    async function play(c) {
+      var speed = num('--chat-type-speed', 1) || 1;
+      thread.classList.add('is-clearing');
+      await wait(400);
+      thread.innerHTML = '';
+      thread.classList.remove('is-clearing');
+      var p = build(c);
+      field.classList.add('is-typing');
+      typed.textContent = '';
+      for (var i = 0; i < c.q.length; i++) {
+        typed.textContent += c.q.charAt(i);
+        await wait((24 + Math.random() * 46) / speed);
+      }
+      await wait(420);
+      send.classList.add('is-sending');
+      await wait(200);
+      typed.textContent = '';
+      field.classList.remove('is-typing');
+      send.classList.remove('is-sending');
+      mount(p);
+      void p.q.offsetWidth;
+      p.q.classList.add('is-in');
+      await wait(450);
+      p.status.classList.add('is-in');
+      await wait(1300);
+      p.icon.className = 'ep-c-check';
+      p.text.textContent = 'Reviewed ' + c.sources + ' sources';
+      await wait(350);
+      for (var k = 0; k < p.items.length; k++) { p.items[k].classList.add('is-in'); await wait(420); }
+      await wait(220);
+      p.you.classList.add('is-in');
+      await wait((num('--chat-hold', 3.2) || 3.2) * 1000);
+    }
+    (async function loop() { for (var n = 0; ; n++) await play(convos[n % convos.length]); })();
+  }
+
+  function run() {
+    var heroes = document.querySelectorAll('.ep-hero');
+    for (var i = 0; i < heroes.length; i++) initHero(heroes[i]);
+  }
+  run();
+  document.addEventListener('DOMContentLoaded', run);
+  window.addEventListener('load', run);
+})();
+</script>
+<!-- ===== END RAIZ HERO ===== -->

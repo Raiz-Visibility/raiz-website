@@ -1,0 +1,486 @@
+<!-- ===== RAIZ SECTION 5: THE NEW COMPETITIVE ADVANTAGE ===== -->
+<!-- Paste into a GoHighLevel Custom HTML/JS element -->
+<!-- Section 6 (next era, industry tool and personalized review) goes right below this block. -->
+<!-- Includes the donor-site animation, played as each part scrolls into view:
+     53% and 4.6x build in letter by letter with their text word by word, the headline builds in
+     letter by letter, and 700+ / 6 build in one after the other. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+
+<script>
+/* Animation: switch on before the section paints (skipped for visitors who prefer reduced motion) */
+if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('rz-anim');
+}
+</script>
+
+<style>
+/* =========================================
+   DESIGN SETTINGS
+========================================= */
+.raiz-divide{
+  --rd-bg:#F1EDE4;
+  --rd-ink:#0E0E10;
+  --rd-muted:#5B5B5F;
+  --rd-accent:#FF4B2B;
+  --rd-line:rgba(14,14,16,.12);
+
+  --rd-max-width:1290px;
+  --rd-pad-top:70px;
+  --rd-pad-bottom:70px;
+
+  --rd-heading-size:96px;
+  --rd-lead-size:24px;
+  --rd-body-size:18px;
+
+  --rd-image-radius:12px;
+  --rd-block-gap:96px;         /* space between the parts of this section */
+
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  padding:var(--rd-pad-top) 20px var(--rd-pad-bottom);
+  background:var(--rd-bg);
+  color:var(--rd-ink);
+  font-family:'Geist', system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.raiz-divide *, .raiz-divide *::before, .raiz-divide *::after{ box-sizing:border-box; }
+.raiz-divide :where(p, h2, h3, figure){ margin:0; }
+.raiz-divide__container{ width:100%; max-width:var(--rd-max-width); margin:0 auto; }
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+.raiz-divide__eyebrow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+  font-family:'Geist Mono', ui-monospace, monospace;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:0.08em;
+  line-height:1.4;
+  text-transform:uppercase;
+  color:var(--rd-muted);
+}
+.raiz-divide__eyebrow::before{ content:""; flex:0 0 auto; width:10px; height:10px; border:2px solid var(--rd-accent); border-radius:50%; }
+
+.raiz-divide__heading{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:var(--rd-heading-size);
+  font-weight:800;
+  font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 800;
+  letter-spacing:-0.02em;
+  line-height:0.88;
+  text-transform:uppercase;
+  color:var(--rd-ink);
+}
+.raiz-divide__line{ display:block; }
+.raiz-divide__accent{ color:var(--rd-accent); }
+
+.raiz-divide__lead{
+  font-family:'Geist', sans-serif;
+  font-size:var(--rd-lead-size);
+  font-weight:500;
+  letter-spacing:-0.02em;
+  line-height:1.3;
+  color:var(--rd-ink);
+}
+.raiz-divide__lead em{ font-style:normal; color:var(--rd-accent); }
+.raiz-divide__body{
+  margin:0 0 16px;
+  font-family:'Geist', sans-serif;
+  font-size:var(--rd-body-size);
+  font-weight:400;
+  letter-spacing:-0.005em;
+  line-height:1.5;
+  color:var(--rd-muted);
+}
+.raiz-divide__body:last-child{ margin-bottom:0; }
+.raiz-divide__pivot{
+  margin:0 0 16px;
+  font-size:var(--rd-body-size);
+  font-weight:550;
+  letter-spacing:-0.005em;
+  line-height:1.45;
+  color:var(--rd-ink);
+}
+.raiz-divide__pivot:last-child{ margin-bottom:0; }
+
+/* =========================================
+   LAYOUT
+========================================= */
+.raiz-divide__block{
+  margin-top:var(--rd-block-gap);
+  padding-top:48px;
+  border-top:1px solid var(--rd-line);
+}
+.raiz-divide__row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:64px;
+}
+.raiz-divide__main{ flex:1 1 auto; min-width:0; }
+.raiz-divide__side{ flex:0 1 480px; min-width:0; }
+
+/* =========================================
+   BIG NUMBERS (53% and 4.6x)
+========================================= */
+.raiz-divide__gap-number{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:clamp(76px, 9vw, 136px);
+  font-weight:800;
+  font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 800;
+  line-height:0.95;
+  letter-spacing:-0.05em;
+  white-space:nowrap;
+  color:var(--rd-ink);
+}
+.raiz-divide__gap-x{ color:var(--rd-accent); }
+.raiz-divide__gap-label{
+  margin-top:12px;
+  max-width:640px;
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:clamp(22px, 2.5vw, 30px);
+  font-weight:550;
+  line-height:1.1;
+  letter-spacing:-0.025em;
+  color:var(--rd-ink);
+}
+.raiz-divide__gap-note{
+  margin-top:14px;
+  font-family:'Geist Mono', ui-monospace, monospace;
+  font-size:10px;
+  line-height:1.5;
+  letter-spacing:0.04em;
+  color:var(--rd-muted);
+}
+
+/* 700+ / 6 */
+.raiz-divide__facts{ display:grid; grid-template-columns:1fr 1fr; margin:8px 0 24px; padding:20px 0; border-top:1px solid var(--rd-line); border-bottom:1px solid var(--rd-line); }
+.raiz-divide__fact + .raiz-divide__fact{ padding-left:24px; border-left:1px solid var(--rd-line); }
+.raiz-divide__fact-number{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:clamp(44px, 4.5vw, 60px);
+  font-weight:800;
+  font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 800;
+  line-height:1;
+  letter-spacing:-0.035em;
+  color:var(--rd-ink);
+}
+.raiz-divide__fact-label{ margin-top:8px; font-size:14px; line-height:1.4; color:var(--rd-muted); }
+
+/* =========================================
+   WINNER VS. OVERLOOKED GRAPHIC
+========================================= */
+.raiz-divide__visual{
+  display:block;
+  width:100%;
+  margin:56px 0 0;
+  padding:0;
+}
+.raiz-divide__visual img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  border-radius:var(--rd-image-radius);
+}
+
+/* "The difference is becoming easier to see." + 4.6x */
+.raiz-divide__winners{ margin-top:56px; }
+.raiz-divide__proof{ margin-top:48px; }
+
+/* =========================================
+   TABLET
+========================================= */
+@media (max-width:1199px){
+  .raiz-divide{
+    --rd-pad-top:50px;
+    --rd-pad-bottom:50px;
+    --rd-heading-size:72px;
+    --rd-lead-size:22px;
+    --rd-body-size:17px;
+    --rd-block-gap:72px;
+  }
+  .raiz-divide__block{ padding-top:40px; }
+  .raiz-divide__row{ flex-direction:column; align-items:flex-start; gap:28px; }
+  .raiz-divide__main{ width:100%; }
+  .raiz-divide__side{ flex:none; width:100%; max-width:760px; }
+  .raiz-divide__visual{ margin-top:44px; }
+  .raiz-divide__winners{ margin-top:48px; }
+  .raiz-divide__proof{ margin-top:40px; }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+@media (max-width:809px){
+  .raiz-divide{
+    --rd-pad-top:40px;
+    --rd-pad-bottom:40px;
+    --rd-heading-size:clamp(32px, 10.5vw, 46px);
+    --rd-lead-size:19px;
+    --rd-body-size:16px;
+    --rd-image-radius:8px;
+    --rd-block-gap:48px;
+  }
+  .raiz-divide__eyebrow{ font-size:11px; }
+  .raiz-divide__block{ padding-top:32px; }
+  .raiz-divide__row{ gap:24px; }
+  .raiz-divide__gap-number{ font-size:88px; }
+  .raiz-divide__gap-label{ font-size:25px; }
+  .raiz-divide__gap-note{ font-size:9px; }
+  .raiz-divide__visual{ margin-top:32px; }
+  .raiz-divide__winners{ margin-top:36px; }
+  .raiz-divide__proof{ margin-top:32px; }
+}
+
+/* =========================================
+   ANIMATION (from the donor site)
+========================================= */
+html.rz-anim .rz-sr{ position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+html.rz-anim .rz-wrd{ display:inline-block; white-space:nowrap; }
+html.rz-anim .rz-l{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(.73em) rotate(-14deg) scale(.8);
+  transition:opacity .4s ease-out, transform .8s cubic-bezier(.2,1.3,.4,1);
+}
+html.rz-anim .rz-in .rz-l{ opacity:1; transform:none; }
+html.rz-anim .rz-word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(.45em) rotate(8deg);
+  transition:opacity .45s ease-out, transform .85s cubic-bezier(.2,1.25,.4,1);
+}
+html.rz-anim .rz-in .rz-word{ opacity:1; transform:none; }
+
+/* note under 4.6x fades up after the number */
+html.rz-anim .raiz-divide__gap-note{
+  transition:opacity .6s ease-out, transform .8s cubic-bezier(.2,1.15,.4,1);
+  transition-delay:calc(var(--rz-base, 0ms) + 900ms);
+}
+html.rz-anim .raiz-divide__gap:not(.rz-in) .raiz-divide__gap-note{ opacity:0; transform:translateY(10px); }
+
+/* 700+ / 6 labels slide up just after their number */
+html.rz-anim .raiz-divide__fact-label{
+  transition:opacity .6s ease-out, transform .8s cubic-bezier(.2,1.15,.4,1);
+  transition-delay:calc(var(--rz-base, 0ms) + 200ms);
+}
+html.rz-anim .raiz-divide__fact:not(.rz-in) .raiz-divide__fact-label{ opacity:0; transform:translateY(12px); }
+
+/* keep animated text hidden until it is split so it never flashes; if the script never runs, show it after 4 seconds */
+html.rz-anim :is(.raiz-divide__gap-number, .raiz-divide__gap-label, .raiz-divide__heading, .raiz-divide__fact-number):not(.rz-split){
+  visibility:hidden;
+  animation:rz-safe-vis 0s 4s forwards;
+}
+html.rz-anim .raiz-divide:not(.rz-ready) :is(.raiz-divide__gap-note, .raiz-divide__fact-label){ animation:rz-safe-show 0s 4s forwards; }
+@keyframes rz-safe-vis{ to{ visibility:visible; } }
+@keyframes rz-safe-show{ to{ opacity:1; transform:none; } }
+</style>
+
+
+<section class="raiz-divide" id="ai-search-divide" aria-labelledby="raiz-divide-heading">
+  <div class="raiz-divide__container">
+
+    <!-- ========== 1. 53% ========== -->
+    <div class="raiz-divide__eyebrow">The new competitive advantage</div>
+
+    <div class="raiz-divide__gap">
+      <p class="raiz-divide__gap-number">53<span class="raiz-divide__gap-x">%</span></p>
+      <p class="raiz-divide__gap-label">
+        Of small businesses ranking in the top 10 on Google Maps were never recommended by the AI tools tested.
+      </p>
+    </div>
+
+
+    <!-- ========== 2. WE'VE DONE THE RESEARCH. ========== -->
+    <div class="raiz-divide__block raiz-divide__row">
+      <div class="raiz-divide__main">
+        <h2 id="raiz-divide-heading" class="raiz-divide__heading">
+          <span class="raiz-divide__line">We’ve done the research.</span>
+          <span class="raiz-divide__line raiz-divide__accent">Now explore it for yourself.</span>
+        </h2>
+      </div>
+      <div class="raiz-divide__side">
+        <p class="raiz-divide__body">
+          If businesses with established Google rankings aren’t necessarily the ones being recommended by AI, what do the businesses that are getting recommended have in common?
+        </p>
+        <p class="raiz-divide__pivot">
+          That’s the question we set out to answer at Raiz.
+        </p>
+        <p class="raiz-divide__body">
+          Across 10,000+ businesses and 150M data points, we’ve been studying what separates the businesses winning in AI search from those being overlooked.
+        </p>
+        <p class="raiz-divide__pivot">
+          And a distinctly different picture of what winning looks like is emerging.
+        </p>
+        <div class="raiz-divide__facts">
+          <div class="raiz-divide__fact">
+            <p class="raiz-divide__fact-number">700<span class="raiz-divide__gap-x">+</span></p>
+            <p class="raiz-divide__fact-label">Measurable characteristics</p>
+          </div>
+          <div class="raiz-divide__fact">
+            <p class="raiz-divide__fact-number">6</p>
+            <p class="raiz-divide__fact-label">Core visibility dimensions</p>
+          </div>
+        </div>
+        <p class="raiz-divide__body">
+          By organizing these findings into six core dimensions, we’ve developed a way to visually map a business’s AI search profile and compare it against the businesses winning in its industry.
+        </p>
+      </div>
+    </div>
+
+
+    <!-- ========== 3. WINNER VS. OVERLOOKED GRAPHIC ========== -->
+    <figure class="raiz-divide__visual">
+      <img src="https://files.leadconnectorhq.com/file/6b184d06472163a9ece8f341/winner-loser.webp" alt="Side-by-side comparison of a winning and an overlooked AI search visibility profile, with illustrative appearance rates of 78 percent and 17 percent." loading="lazy" decoding="async">
+    </figure>
+
+
+    <!-- ========== 4. 4.6x ========== -->
+    <div class="raiz-divide__winners">
+      <p class="raiz-divide__lead">The difference is becoming easier to see. <em>And more importantly, easier to measure.</em></p>
+    </div>
+
+    <div class="raiz-divide__proof raiz-divide__row">
+      <div class="raiz-divide__main">
+        <div class="raiz-divide__gap">
+          <p class="raiz-divide__gap-number">4.6<span class="raiz-divide__gap-x">×</span></p>
+          <p class="raiz-divide__gap-label">
+            As many opportunities to get in front of potential customers through AI search.
+          </p>
+          <p class="raiz-divide__gap-note">Illustrative comparison. Pending research validation.</p>
+        </div>
+      </div>
+      <div class="raiz-divide__side">
+        <p class="raiz-divide__body">
+          While many businesses are still competing for Google rankings, others are building an advantage where customers are searching next.
+        </p>
+        <p class="raiz-divide__body">
+          And the businesses that have dominated search over the last decade aren’t necessarily the ones positioned to dominate the next.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* ===== ANIMATION ===== */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('rz-anim')) return;
+
+  var STAGGER = 160;   /* ms between parts that come into view at the same time */
+
+  /* start a part's animation; pieces get their delays now so parts arriving together play one after another */
+  function reveal(el, base) {
+    el.style.setProperty('--rz-base', base + 'ms');
+    (el._rzUnits || []).forEach(function (u) { u.el.style.transitionDelay = (base + u.d) + 'ms'; });
+    el.classList.add('rz-in');
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    var k = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      reveal(e.target, k++ * STAGGER);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+  /* split text into words or letters; returns the pieces with their delays, starting at "offset" ms */
+  function split(el, mode, offset) {
+    if (el.classList.contains('rz-split')) return [];
+    var full = el.textContent.replace(/\s+/g, ' ').trim();
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], units = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      if (!text.trim()) return;
+      var frag = document.createDocumentFragment();
+      text.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        var w = document.createElement('span');
+        w.setAttribute('aria-hidden', 'true');
+        if (mode === 'letters') {
+          w.className = 'rz-wrd';
+          Array.from(part).forEach(function (ch) {
+            var l = document.createElement('span');
+            l.className = 'rz-l';
+            l.textContent = ch;
+            w.appendChild(l);
+            units.push(l);
+          });
+        } else {
+          w.className = 'rz-word';
+          w.textContent = part;
+          units.push(w);
+        }
+        frag.appendChild(w);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+
+    /* screen readers still get the full text */
+    var sr = document.createElement('span');
+    sr.className = 'rz-sr';
+    sr.textContent = full;
+    el.appendChild(sr);
+    el.classList.add('rz-split');
+
+    /* about 40ms per letter / 70ms per word, capped so long lines finish in under a second */
+    var step = mode === 'letters' ? Math.min(40, 900 / Math.max(units.length, 1))
+                                  : Math.min(70, 900 / Math.max(units.length, 1));
+    return units.map(function (u, i) { return { el: u, d: Math.round((offset || 0) + i * step) }; });
+  }
+
+  function each(sel, fn) { [].forEach.call(document.querySelectorAll(sel), fn); }
+  function watch(el, units) { el._rzOn = true; el._rzUnits = units; io.observe(el); }
+
+  function init() {
+    /* 53% and 4.6x letter by letter, then their text word by word */
+    each('.raiz-divide__gap', function (g) {
+      if (g._rzOn) return;
+      var num = g.querySelector('.raiz-divide__gap-number');
+      var lab = g.querySelector('.raiz-divide__gap-label');
+      var units = num ? split(num, 'letters', 0) : [];
+      var after = units.length ? units[units.length - 1].d + 200 : 0;
+      if (lab) units = units.concat(split(lab, 'words', after));
+      watch(g, units);
+    });
+    /* headline letter by letter */
+    each('.raiz-divide__heading', function (h) {
+      if (h._rzOn) return;
+      watch(h, split(h, 'letters', 0));
+    });
+    /* 700+ and 6 letter by letter, labels slide up */
+    each('.raiz-divide__fact', function (f) {
+      if (f._rzOn) return;
+      var n = f.querySelector('.raiz-divide__fact-number');
+      watch(f, n ? split(n, 'letters', 0) : []);
+    });
+    each('.raiz-divide', function (sec) { sec.classList.add('rz-ready'); });
+  }
+  init();
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('load', init);
+})();
+</script>
+
+<!-- ===== END RAIZ SECTION 5 ===== -->

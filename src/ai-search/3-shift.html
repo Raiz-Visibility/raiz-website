@@ -1,0 +1,471 @@
+<!-- ===== RAIZ SECTION 2: THE AI SEARCH DIVIDE ===== -->
+<!-- Paste into a GoHighLevel Custom HTML/JS element. Same design system as the hero. -->
+<!-- Includes the donor-site animation, played as each part scrolls into view: the headline and the big
+     100% vs. 14.4% build in letter by letter, the statements come in word by word, and each stat comes in
+     (number letter by letter, text slides up, divider line draws left to right). -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+
+<script>
+/* Animation: switch on before the section paints (skipped for visitors who prefer reduced motion) */
+if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('rz-anim');
+}
+</script>
+
+<style>
+.raiz-shift{
+  /* ========== EDIT THESE (same values as the hero) ========== */
+  --rs-bg:#F1EDE4;
+  --rs-ink:#0E0E10;
+  --rs-muted:#5B5B5F;
+  --rs-accent:#FF4B2B;
+  --rs-line:rgba(14,14,16,.12);
+
+  --rs-max-width:1290px;
+  --rs-pad-top:140px;          /* space above the section */
+  --rs-pad-bottom:70px;        /* space below (plus the next section's top = gap between them) */
+  --rs-stats-width:520px;      /* right column on desktop */
+  --rs-number-col:240px;       /* width of the big-number column */
+
+  --rs-heading-size:96px;
+  --rs-statement-size:62px;
+  --rs-number-size:64px;
+  --rs-lead-size:24px;
+  --rs-body-size:18px;
+  /* ========================================================== */
+
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  padding:var(--rs-pad-top) 20px var(--rs-pad-bottom);
+  background:var(--rs-bg);
+  color:var(--rs-ink);
+  font-family:'Geist', system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.raiz-shift *, .raiz-shift *::before, .raiz-shift *::after{ box-sizing:border-box; }
+.raiz-shift :where(p, h2, h3){ margin:0; }
+.raiz-shift__inner{ width:100%; max-width:var(--rs-max-width); margin:0 auto; }
+
+/* Eyebrow + headline */
+.raiz-shift__eyebrow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+  font-family:'Geist Mono', ui-monospace, monospace;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:0.08em;
+  line-height:1.4;
+  text-transform:uppercase;
+  color:var(--rs-muted);
+}
+.raiz-shift__eyebrow::before{ content:""; flex:0 0 auto; width:10px; height:10px; border:2px solid var(--rs-accent); border-radius:50%; }
+.raiz-shift__heading{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:var(--rs-heading-size);
+  font-weight:800;
+  font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 800;
+  letter-spacing:-0.02em;
+  line-height:0.88;
+  text-transform:uppercase;
+  color:var(--rs-ink);
+}
+.raiz-shift__line{ display:block; }
+.raiz-shift__accent{ color:var(--rs-accent); }
+
+/* Statement + stats: two columns on desktop */
+.raiz-shift__top{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--rs-stats-width);
+  gap:64px;
+  align-items:start;
+  margin-top:56px;
+}
+.raiz-shift__statement{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:var(--rs-statement-size);
+  font-weight:500;
+  font-variation-settings:"wdth" 100, "wght" 500;
+  letter-spacing:-0.035em;
+  line-height:1.05;
+  color:var(--rs-ink);
+}
+.raiz-shift__statement em{ font-style:normal; color:var(--rs-accent); }
+.raiz-shift__description{
+  margin-top:24px;
+  max-width:640px;
+  font-family:'Geist', sans-serif;
+  font-size:var(--rs-body-size);
+  font-weight:400;
+  letter-spacing:-0.005em;
+  line-height:1.45;
+  color:var(--rs-muted);
+}
+
+/* Stat rows */
+.raiz-shift__stat{
+  display:grid;
+  grid-template-columns:var(--rs-number-col) minmax(0,1fr);
+  gap:18px;
+  align-items:center;
+  padding:18px 0;
+  border-bottom:1px solid var(--rs-line);
+}
+.raiz-shift__stat:first-child{ padding-top:0; }
+.raiz-shift__number{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:var(--rs-number-size);
+  font-weight:800;
+  font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 800;
+  letter-spacing:-0.02em;
+  line-height:0.9;
+  text-transform:uppercase;
+  white-space:nowrap;
+  color:var(--rs-ink);
+}
+.raiz-shift__vs{
+  display:inline-block;
+  margin:0 .55em;
+  font-family:'Geist Mono', ui-monospace, monospace;
+  font-size:.24em;
+  font-weight:400;
+  letter-spacing:0.08em;
+  vertical-align:.6em;
+  color:var(--rs-muted);
+}
+.raiz-shift__stat-text{
+  font-family:'Geist', sans-serif;
+  font-size:16px;
+  font-weight:400;
+  line-height:1.5;
+  color:var(--rs-muted);
+}
+.raiz-shift__source{
+  display:block;
+  margin-top:6px;
+  font-family:'Geist Mono', ui-monospace, monospace;
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:0.08em;
+  line-height:1.3;
+  text-transform:uppercase;
+  color:var(--rs-muted);
+  opacity:.75;
+}
+
+/* 100% vs. 14.4% (same style as the 4.6x) */
+.raiz-shift__divide{
+  margin-top:96px;
+  padding-top:48px;
+  border-top:1px solid var(--rs-line);
+}
+.raiz-shift__lead{
+  max-width:680px;
+  font-family:'Geist', sans-serif;
+  font-size:var(--rs-lead-size);
+  font-weight:500;
+  letter-spacing:-0.02em;
+  line-height:1.3;
+  color:var(--rs-ink);
+}
+.raiz-shift__gap{ margin-top:36px; }
+.raiz-shift__gap-number{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:clamp(76px, 9vw, 136px);
+  font-weight:800;
+  font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 800;
+  line-height:0.95;
+  letter-spacing:-0.05em;
+  white-space:nowrap;
+  color:var(--rs-ink);
+}
+.raiz-shift__gap-number .raiz-shift__vs{ letter-spacing:0; }
+.raiz-shift__gap-label{
+  margin-top:16px;
+  max-width:640px;
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:clamp(22px, 2.5vw, 30px);
+  font-weight:550;
+  line-height:1.15;
+  letter-spacing:-0.025em;
+  color:var(--rs-ink);
+}
+
+/* Closing statement */
+.raiz-shift__argument{
+  margin-top:96px;
+  padding-top:48px;
+  border-top:1px solid var(--rs-line);
+}
+.raiz-shift__argument .raiz-shift__statement{ text-wrap:balance; }
+
+/* Tablet */
+@media (max-width:1199px){
+  .raiz-shift{ --rs-pad-top:100px; --rs-pad-bottom:50px; --rs-heading-size:72px; --rs-statement-size:46px; --rs-number-size:54px; --rs-lead-size:22px; --rs-body-size:17px; --rs-number-col:210px; }
+  .raiz-shift__top{ grid-template-columns:1fr; gap:48px; margin-top:44px; }
+  .raiz-shift__stats{ max-width:640px; }
+  .raiz-shift__divide, .raiz-shift__argument{ margin-top:72px; padding-top:40px; }
+}
+/* Mobile */
+@media (max-width:809px){
+  .raiz-shift{ --rs-pad-top:72px; --rs-pad-bottom:40px; --rs-heading-size:clamp(32px, 10.5vw, 46px); --rs-statement-size:30px; --rs-number-size:44px; --rs-lead-size:19px; --rs-body-size:16px; --rs-number-col:110px; }
+  .raiz-shift__eyebrow{ font-size:11px; }
+  .raiz-shift__top{ gap:36px; margin-top:32px; }
+  .raiz-shift__description{ margin-top:16px; }
+  .raiz-shift__stat{ gap:14px; }
+  .raiz-shift__stat-text{ font-size:15px; line-height:1.4; }
+  .raiz-shift__source{ font-size:10px; }
+  .raiz-shift__divide, .raiz-shift__argument{ margin-top:48px; padding-top:32px; }
+  .raiz-shift__gap{ margin-top:24px; }
+  .raiz-shift__gap-number{ font-size:88px; }
+  .raiz-shift__gap-number .raiz-shift__vs{ margin-right:0; }
+  .raiz-shift__gap-num2{ display:block; }  /* "14.4%" drops under "100% vs." */
+  .raiz-shift__gap-label{ font-size:22px; }
+}
+
+/* ===== Animation (from the donor site) ===== */
+html.rz-anim .rz-sr{ position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+html.rz-anim .rz-wrd{ display:inline-block; white-space:nowrap; }
+html.rz-anim .rz-l{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(.73em) rotate(-14deg) scale(.8);
+  transition:opacity .4s ease-out, transform .8s cubic-bezier(.2,1.3,.4,1);
+}
+html.rz-anim .rz-in .rz-l{ opacity:1; transform:none; }
+html.rz-anim .rz-word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(.45em) rotate(8deg);
+  transition:opacity .45s ease-out, transform .85s cubic-bezier(.2,1.25,.4,1);
+}
+html.rz-anim .rz-in .rz-word{ opacity:1; transform:none; }
+
+/* stat text + source slide up just after the number */
+html.rz-anim .raiz-shift__stat > div{
+  transition:opacity .6s ease-out, transform .8s cubic-bezier(.2,1.15,.4,1);
+  transition-delay:calc(var(--rz-base, 0ms) + 220ms);
+}
+html.rz-anim .raiz-shift__stat:not(.rz-in) > div{ opacity:0; transform:translateY(14px); }
+
+/* divider line draws left to right */
+html.rz-anim .raiz-shift__stat{ position:relative; border-bottom-color:transparent; }
+html.rz-anim .raiz-shift__stat::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+  background:var(--rs-line);
+  transform:scaleX(0); transform-origin:left center;
+  transition:transform 1.1s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--rz-base, 0ms);
+}
+html.rz-anim .raiz-shift__stat.rz-in::after{ transform:none; }
+
+/* "As customers turn to AI..." slides up */
+html.rz-anim .raiz-shift__lead{
+  transition:opacity .7s ease-out, transform .9s cubic-bezier(.2,1.15,.4,1);
+  transition-delay:var(--rz-base, 0ms);
+}
+html.rz-anim .raiz-shift__lead:not(.rz-in){ opacity:0; transform:translateY(24px); }
+
+/* keep animated text hidden until it is split so it never flashes */
+html.rz-anim :is(.raiz-shift__heading, .raiz-shift__statement, .raiz-shift__number,
+                 .raiz-shift__gap-number, .raiz-shift__gap-label):not(.rz-split){ visibility:hidden; animation:rz-safe-vis 0s 4s forwards; }
+/* safety net: if the script never runs, show everything after 4 seconds */
+html.rz-anim .raiz-shift:not(.rz-ready) .raiz-shift__stat > div,
+html.rz-anim .raiz-shift:not(.rz-ready) .raiz-shift__stat::after,
+html.rz-anim .raiz-shift:not(.rz-ready) .raiz-shift__lead{ animation:rz-safe-show 0s 4s forwards; }
+@keyframes rz-safe-vis{ to{ visibility:visible; } }
+@keyframes rz-safe-show{ to{ opacity:1; transform:none; } }
+</style>
+
+<section class="raiz-shift" id="whats-changing" aria-labelledby="raiz-shift-heading">
+  <div class="raiz-shift__inner">
+
+    <!-- Eyebrow + headline -->
+    <div class="raiz-shift__eyebrow">The AI Search Divide</div>
+    <h2 id="raiz-shift-heading" class="raiz-shift__heading">
+      <span class="raiz-shift__line">More people searching.</span>
+      <span class="raiz-shift__line raiz-shift__accent">Fewer businesses showing up.</span>
+    </h2>
+
+    <div class="raiz-shift__top">
+
+      <!-- Statement -->
+      <div class="raiz-shift__intro">
+        <p class="raiz-shift__statement">
+          Customers are deciding who to trust <em>before they ever reach your website.</em>
+        </p>
+        <p class="raiz-shift__description">
+          AI is becoming part of how customers discover businesses, compare their options and decide who to contact.
+        </p>
+      </div>
+
+      <!-- Stats -->
+      <div class="raiz-shift__stats" aria-label="AI search statistics">
+        <div class="raiz-shift__stat">
+          <p class="raiz-shift__number">43%</p>
+          <div>
+            <p class="raiz-shift__stat-text">of surveyed AI users have discovered a previously unknown brand through AI</p>
+            <span class="raiz-shift__source">Semrush · 2026</span>
+          </div>
+        </div>
+        <div class="raiz-shift__stat">
+          <p class="raiz-shift__number">50%</p>
+          <div>
+            <p class="raiz-shift__stat-text">of surveyed AI users have made a purchase after using AI to research it</p>
+            <span class="raiz-shift__source">Semrush · 2026</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 100% vs. 14.4% -->
+    <div class="raiz-shift__divide">
+      <p class="raiz-shift__lead">
+        As customers turn to AI for recommendations, the list of businesses they’re presented with is getting smaller.
+      </p>
+      <div class="raiz-shift__gap">
+        <p class="raiz-shift__gap-number">100%<span class="raiz-shift__vs">vs.</span><span class="raiz-shift__gap-num2 raiz-shift__accent">14.4%</span></p>
+        <p class="raiz-shift__gap-label">
+          6,682 businesses studied were listed on Google. Only 14.4% appeared in any of the sampled AI recommendations.
+        </p>
+      </div>
+    </div>
+
+    <!-- Closing statement -->
+    <div class="raiz-shift__argument">
+      <h3 class="raiz-shift__statement">
+        <span class="raiz-shift__line">Your competitors don’t have to outrank you anymore.</span>
+        <em>They can be recommended instead of you.</em>
+      </h3>
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* ===== ANIMATION ===== */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('rz-anim')) return;
+
+  var STAGGER = 160;   /* ms between parts that come into view at the same time (like the two stats) */
+
+  /* start a part's animation; pieces get their delays now so parts arriving together play one after another */
+  function reveal(el, base) {
+    el.style.setProperty('--rz-base', base + 'ms');
+    (el._rzUnits || []).forEach(function (u) { u.el.style.transitionDelay = (base + u.d) + 'ms'; });
+    el.classList.add('rz-in');
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    var k = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      reveal(e.target, k++ * STAGGER);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+  /* split text into words or letters; returns the pieces with their delays, starting at "offset" ms */
+  function split(el, mode, offset) {
+    if (el.classList.contains('rz-split')) return [];
+    var full = el.textContent.replace(/\s+/g, ' ').trim();
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], units = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      if (!text.trim()) return;
+      var frag = document.createDocumentFragment();
+      text.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        var w = document.createElement('span');
+        w.setAttribute('aria-hidden', 'true');
+        if (mode === 'letters') {
+          w.className = 'rz-wrd';
+          Array.from(part).forEach(function (ch) {
+            var l = document.createElement('span');
+            l.className = 'rz-l';
+            l.textContent = ch;
+            w.appendChild(l);
+            units.push(l);
+          });
+        } else {
+          w.className = 'rz-word';
+          w.textContent = part;
+          units.push(w);
+        }
+        frag.appendChild(w);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+
+    /* screen readers still get the full text */
+    var sr = document.createElement('span');
+    sr.className = 'rz-sr';
+    sr.textContent = full;
+    el.appendChild(sr);
+    el.classList.add('rz-split');
+
+    /* about 40ms per letter / 70ms per word, capped so long lines finish in under a second */
+    var step = mode === 'letters' ? Math.min(40, 900 / Math.max(units.length, 1))
+                                  : Math.min(70, 900 / Math.max(units.length, 1));
+    return units.map(function (u, i) { return { el: u, d: Math.round((offset || 0) + i * step) }; });
+  }
+
+  function each(sel, fn) { [].forEach.call(document.querySelectorAll(sel), fn); }
+  function watch(el, units) { el._rzOn = true; el._rzUnits = units; io.observe(el); }
+
+  function init() {
+    /* headline letter by letter */
+    each('.raiz-shift__heading', function (h) {
+      if (h._rzOn) return;
+      watch(h, split(h, 'letters', 0));
+    });
+    /* "Customers are deciding..." and "Your competitors..." word by word */
+    each('.raiz-shift__statement', function (s) {
+      if (s._rzOn) return;
+      watch(s, split(s, 'words', 0));
+    });
+    /* 43% and 50% letter by letter, text slides up, line draws */
+    each('.raiz-shift__stat', function (row) {
+      if (row._rzOn) return;
+      var num = row.querySelector('.raiz-shift__number');
+      watch(row, num ? split(num, 'letters', 0) : []);
+    });
+    /* "As customers turn to AI..." slides up */
+    each('.raiz-shift__lead', function (p) {
+      if (p._rzOn) return;
+      watch(p, []);
+    });
+    /* 100% vs. 14.4% letter by letter, then its text word by word */
+    each('.raiz-shift__gap', function (g) {
+      if (g._rzOn) return;
+      var num = g.querySelector('.raiz-shift__gap-number');
+      var lab = g.querySelector('.raiz-shift__gap-label');
+      var units = num ? split(num, 'letters', 0) : [];
+      var after = units.length ? units[units.length - 1].d + 200 : 0;
+      if (lab) units = units.concat(split(lab, 'words', after));
+      watch(g, units);
+    });
+    each('.raiz-shift', function (sec) { sec.classList.add('rz-ready'); });
+  }
+  init();
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('load', init);
+})();
+</script>
+<!-- ===== END RAIZ SECTION 2 ===== -->
