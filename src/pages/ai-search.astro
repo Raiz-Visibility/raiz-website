@@ -13,7 +13,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 // The live chart form posts to the platform API; both values come from repo vars.
 const reportEndpoint = import.meta.env.PUBLIC_LEAD_REPORT_ENDPOINT || '';
 let chartEndpoint = '';
-try { chartEndpoint = reportEndpoint ? `${new URL(reportEndpoint).origin}/public/lead-chart` : ''; } catch { chartEndpoint = ''; }
+// Swap the last path segment so any path prefix in front of /public/ is kept.
+try { chartEndpoint = reportEndpoint ? new URL('lead-chart', new URL(reportEndpoint)).href : ''; } catch { chartEndpoint = ''; }
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const liveTool = tool.replace('%%LEAD_CHART_ENDPOINT%%', attr(chartEndpoint)).replace('%%TURNSTILE_SITE_KEY%%', attr(sitekey));

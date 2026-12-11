@@ -1225,7 +1225,9 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     not_enabled: "The live check isn't switched on yet. Please book a review below or email " + CONTACT + '.'
   };
   var UNAVAILABLE = "We can't run the check right now. Please try again shortly, or email " + CONTACT + '.';
-  var widget, busy = false, pollTimer = null;
+  var widget, busy = false, pollTimer = null, tsFailed = false;
+  var POLL_LIMIT = 10 * 60 * 1000;
+  function release() { busy = false; if (btn) btn.disabled = false; }
 
   function showError(msg) { if (!err) return; err.textContent = msg; err.hidden = !msg; }
   function val(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? String(el.value || '').trim() : ''; }
@@ -1243,6 +1245,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onRzcTurnstile';
     s.async = true; s.defer = true;
+    s.onerror = function () { tsFailed = true; };
     document.head.appendChild(s);
   }
 
@@ -1318,11 +1321,14 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(function (d) {
         render(d);
-        if (d.status === 'complete' || d.status === 'failed') { busy = false; if (btn) btn.disabled = false; return; }
-        if (Date.now() - started > 10 * 60 * 1000) { setStatus('This is taking longer than usual. Please refresh in a few minutes.'); return; }
+        if (d.status === 'complete' || d.status === 'failed') { release(); return; }
+        if (Date.now() - started > POLL_LIMIT) { setStatus('This is taking longer than usual. Please try again in a few minutes.'); release(); return; }
         pollTimer = setTimeout(function () { poll(id, started); }, 2000);
       })
-      .catch(function () { pollTimer = setTimeout(function () { poll(id, started); }, 4000); });
+      .catch(function () {
+        if (Date.now() - started > POLL_LIMIT) { setStatus("We lost touch with the check. Please try again in a few minutes."); release(); return; }
+        pollTimer = setTimeout(function () { poll(id, started); }, 4000);
+      });
   }
 
   function fill(data) {
@@ -1350,7 +1356,12 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     for (var k in data) { if (!data[k]) { showError('Please fill in all four fields to continue.'); return; } }
     if (!endpoint) { showError(MESSAGES.not_enabled); return; }
     var token = widget !== undefined && window.turnstile ? window.turnstile.getResponse(widget) : undefined;
-    if (sitekey && !token) { showError('One moment while we run a quick security check, then try again.'); return; }
+    if (sitekey && !token) {
+      showError(tsFailed || !window.turnstile
+        ? "The security check couldn't load. Please allow challenges.cloudflare.com or try another browser, or email " + CONTACT + '.'
+        : 'One moment while we run a quick security check, then try again.');
+      return;
+    }
     busy = true; if (btn) btn.disabled = true;
     var body = Object.assign({}, data, { turnstile_token: token || '', fax: '' });
     fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
@@ -1371,7 +1382,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
         if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
         poll(res.j.id, Date.now());
       })
-      .catch(function (ex) { busy = false; if (btn) btn.disabled = false; showError(ex.message || UNAVAILABLE); })
+      .catch(function (ex) { release(); showError(ex.message || UNAVAILABLE); })
       .then(function () { if (widget !== undefined && window.turnstile) window.turnstile.reset(widget); });
   });
 })();
