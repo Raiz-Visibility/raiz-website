@@ -1,0 +1,1140 @@
+<!-- ===== RAIZ SECTION 6: INDUSTRY TOOL + RESULTS + STRATEGY REVIEW ===== -->
+<!-- Paste into its own GoHighLevel Custom HTML/JS element, right below Section 5 (full-width section, 0 padding).
+     The industry tool always shows. The results ("Your business. A different picture."), "The searches you're
+     not part of", "Who's showing up instead?" and "Now let's close the gap" open below the tool when a visitor
+     clicks "Reveal the Winning Profile". All numbers come from the industry data near the bottom of this block. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+
+<script>
+/* Turn on the tool (results wait for "Reveal") and the animation (skipped for visitors who prefer reduced motion) */
+(function () {
+  var r = document.documentElement;
+  r.classList.add('rz-tool');
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window) {
+    r.classList.add('rz-anim');
+  }
+})();
+</script>
+
+<style>
+/* =====================================================================
+   DESIGN SYSTEM
+   ===================================================================== */
+.rzi{
+  /* ========== EDIT THESE (same values as the rest of the page) ========== */
+  --rzi-bg:#F1EDE4;
+  --rzi-ink:#0E0E10;
+  --rzi-muted:#5B5B5F;
+  --rzi-accent:#FF4B2B;
+  --rzi-line:rgba(14,14,16,.12);
+  --rzi-on-dark:#F1EDE4;
+  --rzi-on-dark-muted:#A3A3AB;
+  --rzi-win:#2FC5A5;           /* industry leaders color in the graphics */
+  --rzi-lose:#FF4B2B;          /* example / overlooked color in the graphics */
+
+  --rzi-max:1290px;
+  --rzi-pad-top:70px;
+  --rzi-pad-bottom:70px;
+
+  --rzi-h2:96px;
+  --rzi-statement:50px;
+  --rzi-lead:24px;
+  --rzi-body:18px;
+  /* ===================================================================== */
+
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  padding:var(--rzi-pad-top) 20px var(--rzi-pad-bottom);
+  background:var(--rzi-bg);
+  color:var(--rzi-ink);
+  font-family:'Geist', system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.rzi *, .rzi *::before, .rzi *::after{ box-sizing:border-box; }
+.rzi :where(p, h2, h3, figure, ol, ul, li, dl, dt, dd){ margin:0; padding:0; }
+.rzi :where(ol, ul){ list-style:none; }
+.rzi :where(h2, h3):focus{ outline:none; }
+.rzi__container{ width:100%; max-width:var(--rzi-max); margin:0 auto; }
+
+/* Type */
+.rzi-eyebrow, .rzi-mono{
+  font-family:'Geist Mono', ui-monospace, monospace;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:0.08em;
+  line-height:1.4;
+  text-transform:uppercase;
+  color:var(--rzi-muted);
+}
+.rzi-eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.rzi-eyebrow::before{ content:""; flex:0 0 auto; width:10px; height:10px; border:2px solid var(--rzi-accent); border-radius:50%; }
+.rzi-h2{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:var(--rzi-h2);
+  font-weight:800;
+  font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 800;
+  letter-spacing:-0.02em;
+  line-height:0.88;
+  text-transform:uppercase;
+  color:var(--rzi-ink);
+}
+.rzi-h2 > span{ display:block; }
+.rzi-accent, .rzi-x{ color:var(--rzi-accent); }
+.rzi-statement{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:var(--rzi-statement);
+  font-weight:500;
+  font-variation-settings:"wdth" 100, "wght" 500;
+  letter-spacing:-0.035em;
+  line-height:1.08;
+  color:var(--rzi-ink);
+}
+.rzi-statement em{ font-style:normal; color:var(--rzi-accent); }
+.rzi-lead{ font-size:var(--rzi-lead); font-weight:500; letter-spacing:-0.02em; line-height:1.25; color:var(--rzi-ink); }
+.rzi-body{ font-size:var(--rzi-body); font-weight:400; letter-spacing:-0.005em; line-height:1.5; color:var(--rzi-muted); }
+.rzi-body + .rzi-body{ margin-top:16px; }
+.rzi-body strong{ font-weight:600; color:var(--rzi-ink); }
+.rzi-pivot{ font-size:var(--rzi-body); font-weight:550; letter-spacing:-0.005em; line-height:1.45; color:var(--rzi-ink); }
+.rzi-note{ margin-top:16px; font-family:'Geist Mono', ui-monospace, monospace; font-size:10.5px; letter-spacing:0.03em; line-height:1.55; color:var(--rzi-muted); }
+
+/* Rows: main column + side column */
+.rzi-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:64px; }
+.rzi-main{ flex:1 1 auto; min-width:0; }
+.rzi-side{ flex:0 1 480px; min-width:0; }
+
+/* Button */
+.rzi-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:54px; padding:16px 28px;
+  border:1px solid var(--rzi-accent); border-radius:999px;
+  background:var(--rzi-accent); color:#fff;
+  font-family:'Geist', sans-serif; font-size:16px; font-weight:600; line-height:1.2;
+  text-align:center; text-decoration:none; cursor:pointer;
+  transition:transform .2s ease, background-color .2s ease, opacity .2s ease;
+}
+.rzi-btn:hover{ background:#E94023; color:#fff; transform:translateY(-2px); }
+.rzi-btn:focus-visible{ outline:2px solid #fff; outline-offset:4px; }
+.rzi-btn[disabled]{ opacity:.6; cursor:wait; transform:none; }
+
+/* Chips */
+.rzi-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.rzi-chip{ display:inline-block; padding:6px 12px; border:1px solid var(--rzi-line); border-radius:999px; font-family:'Geist Mono', ui-monospace, monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--rzi-ink); overflow-wrap:anywhere; }
+.rzi-chip--site{ text-transform:none; letter-spacing:0.02em; border-color:var(--rzi-ink); }
+
+/* Dark panel + radar */
+.rzi-graphic{ margin-top:40px; padding:32px; border-radius:28px; background:var(--rzi-ink); color:var(--rzi-on-dark); }
+.rzi-radar{ display:block; width:100%; max-width:460px; height:auto; margin:0 auto; overflow:visible; }
+.rzi-radar__ring, .rzi-radar__axis{ fill:none; stroke:rgba(241,237,228,.13); stroke-width:1; }
+.rzi-radar__label{ fill:#A3A3AB; font-family:'Geist', sans-serif; font-size:11.5px; }
+.rzi-radar__shape{
+  transform-box:view-box; transform-origin:160px 150px;
+  transition:transform 1.1s cubic-bezier(.2,1.2,.4,1), opacity .5s ease-out;
+  transition-delay:calc(var(--rz-base, 0ms) + var(--d, 0ms));
+}
+.rzi-radar__shape polygon{ fill:var(--c); fill-opacity:.18; stroke:var(--c); stroke-width:2.5; stroke-linejoin:round; }
+.rzi-radar__shape circle{ fill:var(--c); }
+.rzi-legend{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; margin-top:14px; font-size:12.5px; color:var(--rzi-on-dark-muted); }
+.rzi-legend i{ display:inline-block; width:9px; height:9px; margin-right:7px; border-radius:50%; vertical-align:0; }
+
+/* =====================================================================
+   1. SEE THE DIFFERENCE (tool)
+   ===================================================================== */
+.rzi-explore__row{ margin-top:40px; align-items:flex-start; }
+.rzi-explore__copy{ max-width:620px; }
+.rzi-explore__copy .rzi-body, .rzi-explore__copy .rzi-pivot{ margin-top:20px; }
+.rzi-tool{ padding:32px; border-radius:28px; background:var(--rzi-ink); color:var(--rzi-on-dark); }
+.rzi-field{ display:block; }
+.rzi-field + .rzi-field{ margin-top:16px; }
+.rzi-field__label{ display:block; margin-bottom:8px; font-family:'Geist Mono', ui-monospace, monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--rzi-on-dark-muted); }
+.rzi-select{ position:relative; display:block; }
+.rzi-select::after{
+  content:""; position:absolute; right:20px; top:50%;
+  width:8px; height:8px;
+  border-right:2px solid var(--rzi-on-dark); border-bottom:2px solid var(--rzi-on-dark);
+  transform:translateY(-70%) rotate(45deg);
+  pointer-events:none;
+}
+.rzi-select select{
+  -webkit-appearance:none; appearance:none;
+  display:block; width:100%; height:54px; margin:0; padding:0 48px 0 18px;
+  border:1px solid rgba(241,237,228,.16); border-radius:14px;
+  background:#1B1B1F; color:var(--rzi-on-dark);
+  font-family:'Geist', sans-serif; font-size:16px; font-weight:500;
+  cursor:pointer;
+  transition:border-color .2s ease;
+}
+.rzi-select select:hover{ border-color:rgba(241,237,228,.32); }
+.rzi-select select:focus-visible{ outline:2px solid var(--rzi-accent); outline-offset:2px; }
+.rzi-select select.is-empty{ color:#8A8A92; }
+.rzi-select option{ color:#0E0E10; background:#fff; }
+.rzi-input{
+  display:block; width:100%; height:54px; margin:0; padding:0 18px;
+  border:1px solid rgba(241,237,228,.16); border-radius:14px;
+  background:#1B1B1F; color:var(--rzi-on-dark);
+  font-family:'Geist', sans-serif; font-size:16px; font-weight:500;
+  transition:border-color .2s ease;
+}
+.rzi-input::placeholder{ color:#8A8A92; }
+.rzi-input:hover{ border-color:rgba(241,237,228,.32); }
+.rzi-input:focus-visible{ outline:2px solid var(--rzi-accent); outline-offset:2px; }
+.rzi-input[aria-invalid="true"]{ border-color:#FF8A73; }
+.rzi-tool__error{ margin-top:12px; font-size:14px; line-height:1.4; color:#FF8A73; }
+.rzi-tool .rzi-btn{ width:100%; margin-top:22px; }
+.rzi-tool__note{ margin-top:12px; text-align:center; font-family:'Geist Mono', ui-monospace, monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--rzi-on-dark-muted); }
+/* "building your profile" steps after clicking Reveal */
+.rzi-scan{ margin-top:20px; padding-top:18px; border-top:1px solid rgba(241,237,228,.12); }
+.rzi-scan__title{ font-family:'Bricolage Grotesque', sans-serif; font-size:18px; font-weight:600; letter-spacing:-0.02em; color:var(--rzi-on-dark); }
+.rzi-scan__steps{ margin-top:12px; display:grid; gap:10px; }
+.rzi-scan__step{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--rzi-on-dark-muted); opacity:.45; transition:opacity .3s ease, color .3s ease; }
+.rzi-scan__step::before{ content:""; flex:0 0 auto; width:12px; height:12px; border-radius:50%; border:1.5px solid rgba(241,237,228,.3); }
+.rzi-scan__step.is-active{ opacity:1; color:var(--rzi-on-dark); }
+.rzi-scan__step.is-active::before{ border-color:rgba(241,237,228,.2); border-top-color:var(--rzi-accent); animation:rzi-spin .8s linear infinite; }
+.rzi-scan__step.is-done{ opacity:1; color:var(--rzi-on-dark); }
+.rzi-scan__step.is-done::before{ border:0; background:var(--rzi-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.2 6.2l1.9 1.9 3.8-4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+@keyframes rzi-spin{ to{ transform:rotate(360deg); } }
+
+/* =====================================================================
+   2. YOUR BUSINESS. A DIFFERENT PICTURE. (results)
+   ===================================================================== */
+.rzi-results{ scroll-margin-top:24px; }
+.rzi-results__top{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+.rzi-results__top .rzi-eyebrow{ margin-bottom:0; }
+.rzi-results__change{ flex:0 0 auto; font-family:'Geist Mono', ui-monospace, monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--rzi-ink); text-decoration:underline; text-underline-offset:3px; }
+.rzi-results__change:hover{ color:var(--rzi-accent); }
+.rzi-results__lead{ margin-top:24px; max-width:760px; }
+.rzi-compare{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:40px; align-items:center; }
+.rzi-score{ padding:20px 0; border-bottom:1px solid rgba(241,237,228,.12); }
+.rzi-score:first-child{ padding-top:0; }
+.rzi-score__label{ font-family:'Geist Mono', ui-monospace, monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--rzi-on-dark-muted); }
+.rzi-score__num{
+  display:block; margin-top:6px;
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:clamp(56px, 6.5vw, 88px); font-weight:800; font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 800;
+  letter-spacing:-0.035em; line-height:1;
+  color:var(--rzi-lose);
+}
+.rzi-score--win .rzi-score__num{ color:var(--rzi-win); }
+.rzi-score__sub{ margin-top:6px; font-size:14px; color:var(--rzi-on-dark-muted); }
+.rzi-gapline{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-top:20px; }
+.rzi-gapline p{ font-size:15px; color:var(--rzi-on-dark-muted); }
+.rzi-gapline strong{ font-family:'Bricolage Grotesque', sans-serif; font-size:34px; font-weight:800; font-variation-settings:"wdth" 75, "wght" 800; letter-spacing:-0.02em; color:var(--rzi-on-dark); white-space:nowrap; }
+.rzi-graphic .rzi-note{ color:var(--rzi-on-dark-muted); }
+
+/* six dimensions (expandable) */
+.rzi-more{ margin-top:24px; border-top:1px solid var(--rzi-line); border-bottom:1px solid var(--rzi-line); }
+.rzi-more summary{ display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 0; cursor:pointer; list-style:none; font-family:'Bricolage Grotesque', sans-serif; font-size:22px; font-weight:600; letter-spacing:-0.02em; color:var(--rzi-ink); }
+.rzi-more summary::-webkit-details-marker{ display:none; }
+.rzi-more summary::after{ content:"+"; flex:0 0 auto; font-family:'Geist Mono', ui-monospace, monospace; font-size:22px; color:var(--rzi-accent); transition:transform .25s ease; }
+.rzi-more[open] summary::after{ transform:rotate(45deg); }
+.rzi-more summary:focus-visible{ outline:2px solid var(--rzi-accent); outline-offset:4px; }
+.rzi-more__body{ padding-bottom:24px; }
+.rzi-dims{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+.rzi-dim{ display:flex; flex-direction:column; padding:24px; border:1px solid var(--rzi-line); border-radius:20px; background:rgba(255,255,255,.45); }
+.rzi-dim__num{ font-family:'Geist Mono', ui-monospace, monospace; font-size:12px; letter-spacing:0.08em; color:var(--rzi-accent); }
+.rzi-dim__title{
+  margin-top:14px;
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:22px; font-weight:600;
+  font-variation-settings:"wdth" 100, "wght" 600;
+  letter-spacing:-0.03em; line-height:1.08;
+  color:var(--rzi-ink);
+}
+.rzi-dim__text{ flex:1 1 auto; margin-top:8px; font-size:14.5px; line-height:1.5; color:var(--rzi-muted); }
+.rzi-dim__bars{ display:grid; gap:10px; margin-top:18px; padding-top:16px; border-top:1px solid var(--rzi-line); }
+.rzi-dim__bar{ --c:var(--rzi-win); display:grid; grid-template-columns:112px minmax(0,1fr) 30px; align-items:center; gap:10px; }
+.rzi-dim__bar--lose{ --c:var(--rzi-lose); }
+.rzi-dim__bar-label{ font-family:'Geist Mono', ui-monospace, monospace; font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--rzi-muted); }
+.rzi-dim__track{ display:block; height:8px; border-radius:99px; background:rgba(14,14,16,.08); overflow:hidden; }
+.rzi-dim__track i{ display:block; height:100%; width:calc(var(--v, 0) * 1%); border-radius:inherit; background:var(--c); transition:width .9s cubic-bezier(.22,1,.36,1); }
+.rzi-dim__val{ text-align:right; font-family:'Bricolage Grotesque', sans-serif; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--rzi-ink); }
+
+/* =====================================================================
+   3. THE SEARCHES YOU'RE NOT PART OF
+   ===================================================================== */
+.rzi-impact__grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px; align-items:center; margin-top:40px; }
+.rzi-big{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:clamp(88px, 12vw, 160px); font-weight:800; font-stretch:75%;
+  font-variation-settings:"wdth" 75, "wght" 800;
+  letter-spacing:-0.045em; line-height:.88;
+  color:var(--rzi-ink);
+}
+.rzi-big small{ font-size:.32em; letter-spacing:-0.01em; color:var(--rzi-muted); }
+.rzi-impact__label{ margin-top:14px; max-width:460px; font-family:'Bricolage Grotesque', sans-serif; font-size:clamp(22px, 2.4vw, 30px); font-weight:550; letter-spacing:-0.025em; line-height:1.12; color:var(--rzi-ink); }
+.rzi-dots{ display:grid; grid-template-columns:repeat(20, minmax(0,1fr)); gap:5px; max-width:520px; margin-top:24px; }
+.rzi-dots i{ display:block; aspect-ratio:1; border-radius:3px; background:var(--rzi-lose); opacity:.85; transition:opacity .4s ease, transform .5s cubic-bezier(.2,1.3,.4,1); transition-delay:calc(var(--rz-base, 0ms) + var(--i, 0) * 9ms); }
+.rzi-dots i.is-hit{ background:var(--rzi-win); opacity:1; }
+.rzi-dots-legend{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:14px; font-size:13px; color:var(--rzi-muted); }
+.rzi-dots-legend i{ display:inline-block; width:9px; height:9px; margin-right:7px; border-radius:2px; }
+.rzi-impact__copy .rzi-body{ margin-top:16px; }
+.rzi-queries{ margin-top:56px; padding:8px 28px; border:1px solid var(--rzi-line); border-radius:20px; background:rgba(255,255,255,.45); }
+.rzi-queries .rzi-eyebrow{ margin:20px 0 6px; }
+.rzi-query{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 20px; align-items:center; padding:18px 0; border-top:1px solid var(--rzi-line); }
+.rzi-query p{ font-size:17px; font-weight:500; line-height:1.4; color:var(--rzi-ink); }
+.rzi-query small{ grid-column:1; font-size:12.5px; color:var(--rzi-muted); }
+.rzi-status{ grid-column:2; grid-row:1 / span 2; padding:5px 11px; border-radius:999px; font-family:'Geist Mono', ui-monospace, monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; color:#B3321D; background:rgba(255,75,43,.1); }
+.rzi-status--hit{ color:#127A61; background:rgba(47,197,165,.14); }
+
+/* =====================================================================
+   4. WHO'S SHOWING UP INSTEAD?
+   ===================================================================== */
+.rzi-compete__row{ margin-top:40px; align-items:flex-start; }
+.rzi-compete__row .rzi-main{ max-width:620px; }
+.rzi-shortlist{ padding:26px; border:1px solid var(--rzi-line); border-radius:20px; background:rgba(255,255,255,.45); }
+.rzi-shortlist__ask{ margin-top:10px; font-family:'Bricolage Grotesque', sans-serif; font-size:24px; font-weight:600; letter-spacing:-0.025em; line-height:1.15; color:var(--rzi-ink); }
+.rzi-shortlist__row{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 0; border-top:1px solid var(--rzi-line); font-size:15.5px; font-weight:600; }
+.rzi-shortlist__row:first-of-type{ margin-top:18px; }
+.rzi-shortlist__row .rzi-domain{ overflow-wrap:anywhere; }
+.rzi-inline-cta{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; margin-top:44px; }
+.rzi-inline-cta p{ font-size:14px; color:var(--rzi-muted); }
+
+/* =====================================================================
+   5. NOW LET'S CLOSE THE GAP (strategy review)
+   ===================================================================== */
+.rzi-review{ --rzi-pad-bottom:140px; scroll-margin-top:24px; }
+.rzi-review__card{ padding:56px; border-radius:28px; background:var(--rzi-ink); color:var(--rzi-on-dark); }
+.rzi-review__card .rzi-eyebrow{ color:var(--rzi-on-dark-muted); }
+.rzi-review__heading{ font-size:72px; color:var(--rzi-on-dark); }
+.rzi-review__intro{
+  margin-top:28px; max-width:900px;
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:30px; font-weight:500;
+  font-variation-settings:"wdth" 100, "wght" 500;
+  letter-spacing:-0.03em; line-height:1.15;
+  color:var(--rzi-on-dark);
+}
+.rzi-review__sub{ margin-top:18px; max-width:820px; font-size:17px; line-height:1.55; color:var(--rzi-on-dark-muted); }
+.rzi-review__grid{ margin-top:48px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start; }
+.rzi-review__kicker{ color:var(--rzi-on-dark-muted); }
+.rzi-review__list{ margin-top:10px; }
+.rzi-review__item{ display:grid; grid-template-columns:44px minmax(0,1fr); padding:22px 0; border-top:1px solid rgba(241,237,228,.14); }
+.rzi-review__item:last-child{ border-bottom:1px solid rgba(241,237,228,.14); }
+.rzi-review__num{ padding-top:5px; font-family:'Geist Mono', ui-monospace, monospace; font-size:12px; letter-spacing:0.08em; color:var(--rzi-accent); }
+.rzi-review__item h3{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:23px; font-weight:600;
+  font-variation-settings:"wdth" 100, "wght" 600;
+  letter-spacing:-0.03em; line-height:1.1;
+  color:var(--rzi-on-dark);
+}
+.rzi-review__item p{ grid-column:2; margin-top:8px; font-size:15.5px; line-height:1.5; color:var(--rzi-on-dark-muted); }
+.rzi-review__cta{ display:flex; align-items:center; gap:24px; margin-top:44px; padding-top:36px; border-top:1px solid rgba(241,237,228,.14); }
+.rzi-review__tag{ color:var(--rzi-on-dark-muted); }
+
+/* growth plan preview */
+.rzi-report{ position:relative; margin:6px 6px 22px; padding:26px; border-radius:20px; background:#F7F4EE; color:var(--rzi-ink); box-shadow:0 34px 60px -32px rgba(0,0,0,.7); transform:rotate(-1.5deg); }
+.rzi-report__head{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--rzi-line); }
+.rzi-report__brand{ font-family:'Bricolage Grotesque', sans-serif; font-size:20px; font-weight:800; font-stretch:75%; font-variation-settings:"wdth" 75, "wght" 800; letter-spacing:-0.01em; text-transform:uppercase; }
+.rzi-report__tag{ padding:3px 9px; border:1px solid var(--rzi-accent); border-radius:999px; font-family:'Geist Mono', ui-monospace, monospace; font-size:9.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--rzi-accent); white-space:nowrap; }
+.rzi-report__title{ margin-top:18px; font-family:'Bricolage Grotesque', sans-serif; font-size:26px; font-weight:600; font-variation-settings:"wdth" 100, "wght" 600; letter-spacing:-0.03em; line-height:1.05; }
+.rzi-report__meta{ margin-top:14px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 14px; align-items:baseline; }
+.rzi-report__meta dt{ font-family:'Geist Mono', ui-monospace, monospace; font-size:9.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--rzi-muted); }
+.rzi-report__meta dd{ font-size:14px; font-weight:600; color:var(--rzi-ink); overflow-wrap:anywhere; }
+.rzi-report__score{ margin-top:18px; display:flex; align-items:center; gap:16px; padding:14px 16px; border-radius:14px; background:#fff; }
+.rzi-report__ring{ flex:0 0 auto; display:grid; place-items:center; width:62px; height:62px; border-radius:50%; border:6px solid rgba(14,14,16,.08); border-top-color:var(--rzi-accent); border-right-color:var(--rzi-accent); font-family:'Bricolage Grotesque', sans-serif; font-size:18px; font-weight:800; color:var(--rzi-accent); }
+.rzi-report__score-name{ font-size:15px; font-weight:600; }
+.rzi-report__score-sub{ margin-top:2px; font-family:'Geist Mono', ui-monospace, monospace; font-size:9.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--rzi-muted); }
+.rzi-report__part{ margin-top:14px; padding-top:12px; border-top:1px solid var(--rzi-line); }
+.rzi-report__part p{ font-size:14px; font-weight:600; }
+.rzi-report__part i{ display:block; height:7px; margin-top:8px; border-radius:8px; background:#DDD8CF; }
+.rzi-report__part i + i{ width:68%; }
+.rzi-report__foot{ margin-top:16px; font-family:'Geist Mono', ui-monospace, monospace; font-size:9.5px; letter-spacing:0.04em; line-height:1.5; color:var(--rzi-muted); }
+
+/* =====================================================================
+   TABLET + MOBILE
+   ===================================================================== */
+@media (max-width:1199px){
+  .rzi{ --rzi-pad-top:50px; --rzi-pad-bottom:50px; --rzi-h2:72px; --rzi-statement:38px; --rzi-lead:22px; --rzi-body:17px; }
+  .rzi-row{ flex-direction:column; align-items:flex-start; gap:28px; }
+  .rzi-main{ width:100%; }
+  .rzi-side{ flex:none; width:100%; max-width:640px; }
+  .rzi-graphic{ padding:26px; }
+  .rzi-compare{ gap:28px; }
+  .rzi-dims{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .rzi-impact__grid{ grid-template-columns:1fr; gap:36px; }
+  .rzi-review{ --rzi-pad-bottom:100px; }
+  .rzi-review__card{ padding:40px; }
+  .rzi-review__heading{ font-size:56px; }
+  .rzi-review__intro{ font-size:26px; }
+  .rzi-review__grid{ grid-template-columns:1fr; gap:48px; }
+  .rzi-report{ max-width:520px; }
+}
+@media (max-width:809px){
+  .rzi{ --rzi-pad-top:40px; --rzi-pad-bottom:40px; --rzi-h2:46px; --rzi-statement:26px; --rzi-lead:19px; --rzi-body:16px; }
+  .rzi-row{ gap:24px; }
+  .rzi-eyebrow, .rzi-mono{ font-size:11px; }
+  .rzi-btn{ width:100%; min-height:52px; padding:14px 18px; font-size:15px; }
+  .rzi-explore__row, .rzi-compete__row{ margin-top:24px; }
+  .rzi-tool{ padding:24px; border-radius:22px; }
+  .rzi-tool__note{ font-size:10px; letter-spacing:0.05em; }
+  .rzi-results__top{ flex-wrap:wrap; }
+  .rzi-graphic{ margin-top:28px; padding:20px; border-radius:22px; }
+  .rzi-compare{ grid-template-columns:1fr; gap:20px; }
+  .rzi-scores{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .rzi-score{ padding:0; border:0; }
+  .rzi-score__num{ font-size:52px; }
+  .rzi-score__label{ font-size:10px; }
+  .rzi-gapline{ grid-column:1 / -1; padding-top:14px; border-top:1px solid rgba(241,237,228,.12); }
+  .rzi-gapline strong{ font-size:28px; }
+  .rzi-more summary{ font-size:19px; }
+  .rzi-dims{ grid-template-columns:1fr; gap:12px; }
+  .rzi-dim{ padding:20px; border-radius:18px; }
+  .rzi-impact__grid{ margin-top:28px; }
+  .rzi-dots{ gap:3px; }
+  .rzi-queries{ margin-top:36px; padding:4px 18px; }
+  .rzi-query{ grid-template-columns:1fr; }
+  .rzi-status{ grid-column:1; grid-row:auto; justify-self:start; margin-top:6px; }
+  .rzi-query p{ font-size:16px; }
+  .rzi-shortlist{ padding:20px; }
+  .rzi-shortlist__ask{ font-size:21px; }
+  .rzi-inline-cta{ margin-top:32px; }
+  .rzi-review{ --rzi-pad-bottom:72px; }
+  .rzi-review__card{ padding:28px 22px; border-radius:22px; }
+  .rzi-review__heading{ font-size:38px; }
+  .rzi-review__intro{ margin-top:20px; font-size:22px; }
+  .rzi-review__sub{ font-size:15.5px; }
+  .rzi-review__grid{ margin-top:32px; gap:44px; }
+  .rzi-report{ margin:0 0 20px; padding:20px; transform:rotate(-1deg); }
+  .rzi-report__title{ font-size:22px; }
+  .rzi-review__item{ grid-template-columns:36px minmax(0,1fr); padding:20px 0; }
+  .rzi-review__item h3{ font-size:21px; }
+  .rzi-review__item p{ font-size:15px; }
+  .rzi-review__cta{ flex-direction:column; align-items:stretch; gap:16px; margin-top:32px; padding-top:28px; text-align:center; }
+}
+@media (prefers-reduced-motion:reduce){
+  .rzi-btn{ transition:none; }
+  .rzi-scan__step.is-active::before{ animation:none; }
+}
+
+/* Results wait until a visitor clicks "Reveal" (only while this block's script is running) */
+html.rz-tool:not(.rz-revealed) [data-rzi-after-reveal]{ display:none !important; }
+
+/* =====================================================================
+   ANIMATION (from the donor site)
+   data-rz="letters" builds in letter by letter, "words" word by word, "up" slides up
+   ===================================================================== */
+html.rz-anim .rz-sr{ position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+html.rz-anim .rz-wrd{ display:inline-block; white-space:nowrap; }
+html.rz-anim .rz-l{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(.73em) rotate(-14deg) scale(.8);
+  transition:opacity .4s ease-out, transform .8s cubic-bezier(.2,1.3,.4,1);
+}
+html.rz-anim .rz-in .rz-l{ opacity:1; transform:none; }
+html.rz-anim .rz-word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(.45em) rotate(8deg);
+  transition:opacity .45s ease-out, transform .85s cubic-bezier(.2,1.25,.4,1);
+}
+html.rz-anim .rz-in .rz-word{ opacity:1; transform:none; }
+html.rz-anim [data-rz="up"]{
+  transition:opacity .7s ease-out, transform .9s cubic-bezier(.2,1.15,.4,1);
+  transition-delay:var(--rz-base, 0ms);
+}
+html.rz-anim [data-rz="up"]:not(.rz-in){ opacity:0; transform:translateY(28px); }
+html.rz-anim .rzi-report[data-rz="up"]:not(.rz-in){ transform:translateY(28px) rotate(-1.5deg); }
+html.rz-anim .rzi-graphic:not(.rz-in) .rzi-radar__shape{ opacity:0; transform:scale(0); }
+html.rz-anim .rzi-impact__stat:not(.rz-in) .rzi-dots i{ opacity:0; transform:scale(.3); }
+/* keep split text hidden until it is split so it never flashes; if the script never runs, show everything after 4 seconds */
+html.rz-anim :is([data-rz="letters"], [data-rz="words"]):not(.rz-split){ visibility:hidden; animation:rz-safe-vis 0s 4s forwards; }
+html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forwards; }
+@keyframes rz-safe-vis{ to{ visibility:visible; } }
+@keyframes rz-safe-show{ to{ opacity:1; transform:none; } }
+</style>
+
+
+<!-- ===================== 1. SEE THE DIFFERENCE (tool) ===================== -->
+<section class="rzi rzi-explore" id="explore-industry" aria-labelledby="rzi-explore-heading">
+  <div class="rzi__container">
+
+    <h2 id="rzi-explore-heading" class="rzi-h2" data-rz="letters">
+      <span>See the difference.</span>
+      <span class="rzi-accent">For yourself.</span>
+    </h2>
+
+    <div class="rzi-row rzi-explore__row">
+      <div class="rzi-main rzi-explore__copy">
+        <p class="rzi-lead" data-rz="up">Every industry has businesses emerging as leaders in AI search.</p>
+        <p class="rzi-body" data-rz="up">What’s separating the businesses getting recommended from those getting overlooked in your industry?</p>
+        <p class="rzi-pivot" data-rz="up">Explore your market. See what winning looks like today.</p>
+      </div>
+
+      <div class="rzi-side">
+        <!-- The industry and market lists come from the data near the bottom of this block -->
+        <form class="rzi-tool" data-rz="up" novalidate="">
+          <label class="rzi-field">
+            <span class="rzi-field__label">Industry</span>
+            <span class="rzi-select"><select name="industry" class="is-empty"><option value="">Select industry</option></select></span>
+          </label>
+          <label class="rzi-field">
+            <span class="rzi-field__label">Geographic market</span>
+            <span class="rzi-select"><select name="market" class="is-empty"><option value="">Select geographic market</option></select></span>
+          </label>
+          <label class="rzi-field">
+            <span class="rzi-field__label">Your website</span>
+            <input class="rzi-input" type="text" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" spellcheck="false">
+          </label>
+          <p class="rzi-tool__error" role="alert" hidden="">Select your industry and market, and add your website, to continue.</p>
+          <button class="rzi-btn" type="submit">Reveal the Winning Profile <span aria-hidden="true">→</span></button>
+          <p class="rzi-tool__note">Instant access. No email required.</p>
+          <div class="rzi-scan" role="status" aria-live="polite" hidden="">
+            <p class="rzi-scan__title">Building your industry profile</p>
+            <ol class="rzi-scan__steps">
+              <li class="rzi-scan__step">Loading industry research</li>
+              <li class="rzi-scan__step">Mapping six visibility dimensions</li>
+              <li class="rzi-scan__step">Comparing leaders with overlooked businesses</li>
+            </ol>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===================== 2. YOUR BUSINESS. A DIFFERENT PICTURE. (opens after Reveal) ===================== -->
+<section class="rzi rzi-results" id="industry-results" data-rzi-after-reveal="" aria-labelledby="rzi-results-heading">
+  <div class="rzi__container">
+
+    <div class="rzi-results__top">
+      <div class="rzi-eyebrow">Your competitive position</div>
+      <a class="rzi-results__change" href="#explore-industry">Change details</a>
+    </div>
+
+    <h2 id="rzi-results-heading" class="rzi-h2" data-rz="letters">
+      <span>Your business.</span>
+      <span class="rzi-accent">A different picture.</span>
+    </h2>
+    <p class="rzi-lead rzi-results__lead" data-rz="up">See how your AI search profile could compare with the businesses leading your industry.</p>
+    <div class="rzi-chips">
+      <span class="rzi-chip rzi-chip--site" data-rzi="website">yourbusiness.com</span>
+      <span class="rzi-chip" data-rzi="industry">Your industry</span>
+      <span class="rzi-chip" data-rzi="market">Your market</span>
+    </div>
+
+    <!-- Leaders vs. example profile: drawn from the industry data below -->
+    <figure class="rzi-graphic" data-rz="up">
+      <div class="rzi-compare">
+        <div>
+          <div data-rzi-overlay=""></div>
+          <div class="rzi-legend">
+            <span><i style="background:var(--rzi-win)"></i>Industry leaders</span>
+            <span><i style="background:var(--rzi-lose)"></i>Example profile</span>
+          </div>
+        </div>
+        <div class="rzi-scores">
+          <div class="rzi-score">
+            <p class="rzi-score__label">Example profile</p>
+            <span class="rzi-score__num" data-rzi="overlooked-rate">–</span>
+            <p class="rzi-score__sub">AI appearance rate</p>
+          </div>
+          <div class="rzi-score rzi-score--win">
+            <p class="rzi-score__label">Industry leaders</p>
+            <span class="rzi-score__num" data-rzi="winner-rate">–</span>
+            <p class="rzi-score__sub">AI appearance rate</p>
+          </div>
+          <div class="rzi-gapline">
+            <p>Difference in appearance rates</p>
+            <strong data-rzi="gap">–</strong>
+          </div>
+        </div>
+      </div>
+      <figcaption class="rzi-note">Illustrative example for a typical overlooked business in <span data-rzi="industry">your industry</span>. Your website hasn’t been analyzed yet. Your actual profile is measured in your strategy review.</figcaption>
+    </figure>
+
+    <!-- Six visibility dimensions. Keep the order matched to "dimensions" in the data below. -->
+    <details class="rzi-more">
+      <summary>Explore the six visibility dimensions</summary>
+      <div class="rzi-more__body">
+        <div class="rzi-dims">
+          <article class="rzi-dim" data-rzi-dim="0">
+            <span class="rzi-dim__num">01</span>
+            <h3 class="rzi-dim__title">Brand recognition</h3>
+            <p class="rzi-dim__text">How clearly AI identifies the business as an established, credible name in its market.</p>
+            <div class="rzi-dim__bars">
+              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+            </div>
+          </article>
+          <article class="rzi-dim" data-rzi-dim="1">
+            <span class="rzi-dim__num">02</span>
+            <h3 class="rzi-dim__title">Recommendation frequency</h3>
+            <p class="rzi-dim__text">How often the business is actively recommended, not just mentioned, when customers ask who to choose.</p>
+            <div class="rzi-dim__bars">
+              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+            </div>
+          </article>
+          <article class="rzi-dim" data-rzi-dim="2">
+            <span class="rzi-dim__num">03</span>
+            <h3 class="rzi-dim__title">Competitive presence</h3>
+            <p class="rzi-dim__text">How often the business appears alongside, or instead of, the competitors customers are comparing.</p>
+            <div class="rzi-dim__bars">
+              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+            </div>
+          </article>
+          <article class="rzi-dim" data-rzi-dim="3">
+            <span class="rzi-dim__num">04</span>
+            <h3 class="rzi-dim__title">Visibility consistency</h3>
+            <p class="rzi-dim__text">How reliably the business shows up across different questions, phrasings and moments in the customer’s decision.</p>
+            <div class="rzi-dim__bars">
+              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+            </div>
+          </article>
+          <article class="rzi-dim" data-rzi-dim="4">
+            <span class="rzi-dim__num">05</span>
+            <h3 class="rzi-dim__title">Customer discovery</h3>
+            <p class="rzi-dim__text">How often the business surfaces for customers who haven’t searched for it by name.</p>
+            <div class="rzi-dim__bars">
+              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+            </div>
+          </article>
+          <article class="rzi-dim" data-rzi-dim="5">
+            <span class="rzi-dim__num">06</span>
+            <h3 class="rzi-dim__title">Cross-platform visibility</h3>
+            <p class="rzi-dim__text">How consistently the business appears across ChatGPT, Google AI Overviews, Perplexity and other AI platforms.</p>
+            <div class="rzi-dim__bars">
+              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
+            </div>
+          </article>
+        </div>
+        <p class="rzi-note">Example dimension scores out of 100.</p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+
+<!-- ===================== 3. THE SEARCHES YOU'RE NOT PART OF (opens after Reveal) ===================== -->
+<section class="rzi rzi-impact" data-rzi-after-reveal="" aria-labelledby="rzi-impact-heading">
+  <div class="rzi__container">
+
+    <div class="rzi-eyebrow">What this means for your business</div>
+    <h2 id="rzi-impact-heading" class="rzi-h2" data-rz="letters">
+      <span>The searches you’re</span>
+      <span class="rzi-accent">not part of.</span>
+    </h2>
+
+    <div class="rzi-impact__grid">
+      <div class="rzi-impact__stat" data-rz="up">
+        <p class="rzi-big"><span data-rzi="absent">–</span><small> / 100</small></p>
+        <p class="rzi-impact__label">Relevant AI answers without your business in this example.</p>
+        <div class="rzi-dots" data-rzi-dots="" aria-hidden="true"></div>
+        <div class="rzi-dots-legend">
+          <span><i style="background:var(--rzi-win)"></i><span data-rzi="present">–</span> appearances</span>
+          <span><i style="background:var(--rzi-lose)"></i><span data-rzi="absent">–</span> absent</span>
+        </div>
+      </div>
+      <div class="rzi-impact__copy">
+        <p class="rzi-lead" data-rz="up">These are the kinds of questions people ask before deciding who to contact.</p>
+        <p class="rzi-body" data-rz="up">When your business isn’t in the answer, you may miss the chance to be considered, even if you would have been the right choice.</p>
+        <p class="rzi-note" data-rz="up">Illustrative sample of 100 answers, based on the example profile above. Not actual customer searches, lost leads or revenue.</p>
+      </div>
+    </div>
+
+    <div class="rzi-queries" data-rz="up">
+      <p class="rzi-eyebrow">Example searches</p>
+      <div class="rzi-query"><p>Who are the most trusted companies in my area?</p><small>Discovery question</small><span class="rzi-status">Not mentioned</span></div>
+      <div class="rzi-query"><p>Which businesses offer the best service and value?</p><small>Comparison question</small><span class="rzi-status">Not mentioned</span></div>
+      <div class="rzi-query"><p>Which local companies have the strongest customer reviews?</p><small>Reputation question</small><span class="rzi-status rzi-status--hit">Mentioned</span></div>
+      <div class="rzi-query"><p>Who should I contact for a quote?</p><small>Ready-to-buy question</small><span class="rzi-status">Not mentioned</span></div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===================== 4. WHO'S SHOWING UP INSTEAD? (opens after Reveal) ===================== -->
+<section class="rzi rzi-compete" data-rzi-after-reveal="" aria-labelledby="rzi-compete-heading">
+  <div class="rzi__container">
+
+    <div class="rzi-eyebrow">The competitive reality</div>
+    <h2 id="rzi-compete-heading" class="rzi-h2" data-rz="letters">
+      <span>Who’s showing up</span>
+      <span class="rzi-accent">instead?</span>
+    </h2>
+
+    <div class="rzi-row rzi-compete__row">
+      <div class="rzi-main">
+        <p class="rzi-lead" data-rz="up">Your next customer may be asking AI about the very services you offer.</p>
+        <p class="rzi-body" data-rz="up" style="margin-top:16px">Knowing which competitors appear, and what may be driving their visibility, gives us a starting point for changing your competitive position.</p>
+      </div>
+      <div class="rzi-side">
+        <div class="rzi-shortlist" data-rz="up">
+          <p class="rzi-mono">Example AI shortlist</p>
+          <p class="rzi-shortlist__ask">“Who should I contact for a quote?”</p>
+          <div class="rzi-shortlist__row"><span>Competitor A</span><span class="rzi-status rzi-status--hit">Recommended</span></div>
+          <div class="rzi-shortlist__row"><span>Competitor B</span><span class="rzi-status rzi-status--hit">Recommended</span></div>
+          <div class="rzi-shortlist__row"><span class="rzi-domain" data-rzi="website">yourbusiness.com</span><span class="rzi-status">Not mentioned</span></div>
+          <p class="rzi-note">Illustrative example. Your review shows the real competitors appearing in your market.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rzi-inline-cta" data-rz="up">
+      <a class="rzi-btn" href="#strategy-review">See how Raiz can help close the gap <span aria-hidden="true">→</span></a>
+      <p>Explore what a personalized strategy review includes.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===================== 5. NOW LET'S CLOSE THE GAP (opens after Reveal) =====================
+     Once a visitor has revealed a profile, their industry, market and website (plus any utm_, gclid or
+     fbclid tags from the ad they came from) are added to the booking link so your calendar can pre-fill them. -->
+<section class="rzi rzi-review" id="strategy-review" data-rzi-after-reveal="" aria-labelledby="rzi-review-heading">
+  <div class="rzi__container">
+    <div class="rzi-review__card">
+
+      <div class="rzi-eyebrow">Your next competitive advantage</div>
+      <h2 id="rzi-review-heading" class="rzi-h2 rzi-review__heading" data-rz="letters">
+        <span>Now let’s</span>
+        <span class="rzi-accent">close the gap.</span>
+      </h2>
+
+      <p class="rzi-review__intro" data-rz="up">Knowing where you stand is useful. Knowing what to change, and what to do first, is where the real opportunity lies.</p>
+      <p class="rzi-review__sub" data-rz="up">Book a personalized AI search strategy review. We’ll take a deeper look at your business, find what’s holding back your visibility and show you how we’d improve it without abandoning the SEO investment you’ve already made.</p>
+
+      <div class="rzi-review__grid">
+
+        <!-- Growth plan preview (illustration) -->
+        <div class="rzi-report" data-rz="up" aria-hidden="true">
+          <div class="rzi-report__head">
+            <span class="rzi-report__brand">Raiz</span>
+            <span class="rzi-report__tag">Review preview</span>
+          </div>
+          <p class="rzi-report__title">AI Search Growth Plan</p>
+          <dl class="rzi-report__meta">
+            <dt>Website</dt><dd data-rzi="website">Your business</dd>
+            <dt>Industry</dt><dd data-rzi="industry">Your industry</dd>
+            <dt>Market</dt><dd data-rzi="market">Your market</dd>
+          </dl>
+          <div class="rzi-report__score">
+            <span class="rzi-report__ring">?</span>
+            <div>
+              <p class="rzi-report__score-name">Your AI appearance rate</p>
+              <p class="rzi-report__score-sub">Measured for your review</p>
+            </div>
+          </div>
+          <div class="rzi-report__part"><p>What’s holding you back</p><i></i><i></i></div>
+          <div class="rzi-report__part"><p>Competitor advantages to investigate</p><i></i><i></i></div>
+          <div class="rzi-report__part"><p>Prioritized improvement opportunities</p><i></i><i></i></div>
+          <div class="rzi-report__part"><p>Recommended implementation plan</p><i></i><i></i></div>
+          <p class="rzi-report__foot">Prepared for your review.</p>
+        </div>
+
+        <div>
+          <p class="rzi-mono rzi-review__kicker">During your personalized strategy review:</p>
+          <ol class="rzi-review__list">
+            <li class="rzi-review__item" data-rz="up">
+              <span class="rzi-review__num">01</span>
+              <h3>Understand why you’re being overlooked</h3>
+              <p>Find the factors that may be limiting your AI search visibility.</p>
+            </li>
+            <li class="rzi-review__item" data-rz="up">
+              <span class="rzi-review__num">02</span>
+              <h3>See who’s winning your market</h3>
+              <p>Review your actual competitors and the differences worth investigating.</p>
+            </li>
+            <li class="rzi-review__item" data-rz="up">
+              <span class="rzi-review__num">03</span>
+              <h3>Know what to prioritize</h3>
+              <p>Identify the improvements most relevant to your business, instead of guessing where to invest.</p>
+            </li>
+            <li class="rzi-review__item" data-rz="up">
+              <span class="rzi-review__num">04</span>
+              <h3>Discover how Raiz can help</h3>
+              <p>Explore a strategy that brings traditional SEO and AI search together, and discuss the scope of the work.</p>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+
+      <div class="rzi-review__cta">
+        <!-- ============ BOOKING LINK: to change the calendar, replace the URL inside href="..." below ============ -->
+        <a class="rzi-btn" href="https://api.leadconnectorhq.com/widget/booking/xpjuiKjKx1VVtPIoDd6E" data-rzi-link="">Book My Strategy Review <span aria-hidden="true">→</span></a>
+        <div>
+          <p class="rzi-mono rzi-review__tag">Your business. Your competitors. Your next steps.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!--
+  INDUSTRY DATA (placeholder numbers, replace with your research).
+  - "dimensions": the six axes of the radar chart, in the same order as the six dimension cards above.
+  - "industries": one entry per industry. "winner" = industry leaders, "overlooked" = the example profile.
+    "rate" = AI appearance rate (%), "scores" = the six dimension scores (0 to 100).
+    The difference, the "not part of" number and the 100 dots are all worked out from the two rates.
+    Optional per-market numbers: add "markets": { "northeast": { "winner": {...}, "overlooked": {...} } } inside an industry.
+  - "markets": the geographic market list.
+  Keep the format exactly (double quotes, commas between entries, no comma after the last one).
+-->
+<script type="application/json" id="rzi-data">
+{
+  "dimensions": ["Brand recognition", "Recommendation frequency", "Competitive presence", "Visibility consistency", "Customer discovery", "Cross-platform visibility"],
+  "industries": {
+    "local-services":  { "name": "Local services",        "winner": { "rate": 78, "scores": [86, 82, 76, 84, 72, 80] }, "overlooked": { "rate": 17, "scores": [34, 18, 28, 22, 30, 20] } },
+    "home-services":   { "name": "Home services",         "winner": { "rate": 71, "scores": [78, 74, 70, 76, 80, 66] }, "overlooked": { "rate": 19, "scores": [30, 20, 26, 24, 32, 18] } },
+    "healthcare":      { "name": "Healthcare & wellness", "winner": { "rate": 74, "scores": [82, 76, 72, 80, 78, 70] }, "overlooked": { "rate": 21, "scores": [36, 22, 30, 28, 34, 24] } },
+    "professional":    { "name": "Professional services", "winner": { "rate": 69, "scores": [74, 72, 68, 74, 76, 64] }, "overlooked": { "rate": 16, "scores": [28, 17, 24, 20, 30, 16] } },
+    "saas":            { "name": "SaaS & software",       "winner": { "rate": 66, "scores": [72, 70, 66, 72, 74, 60] }, "overlooked": { "rate": 15, "scores": [26, 16, 22, 20, 28, 14] } },
+    "ecommerce":       { "name": "Ecommerce & retail",    "winner": { "rate": 72, "scores": [80, 74, 70, 76, 72, 78] }, "overlooked": { "rate": 18, "scores": [32, 19, 26, 24, 28, 30] } },
+    "real-estate":     { "name": "Real estate",           "winner": { "rate": 64, "scores": [76, 66, 70, 68, 62, 72] }, "overlooked": { "rate": 14, "scores": [30, 15, 24, 18, 22, 26] } },
+    "hospitality":     { "name": "Hospitality & travel",  "winner": { "rate": 68, "scores": [74, 70, 66, 72, 76, 64] }, "overlooked": { "rate": 17, "scores": [28, 18, 24, 22, 30, 20] } }
+  },
+  "markets": {
+    "national": "United States (national)",
+    "northeast": "Northeast",
+    "southeast": "Southeast",
+    "midwest": "Midwest",
+    "southwest": "Southwest",
+    "west": "West"
+  }
+}
+</script>
+
+<script>
+/* ===== RAIZ SECTION 6: ANIMATION + INDUSTRY TOOL ===== */
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function each(sel, fn, scope) { [].forEach.call((scope || document).querySelectorAll(sel), fn); }
+
+  /* ---------- Animation ---------- */
+  var anim = root.classList.contains('rz-anim');
+  var STAGGER = 160;   /* ms between parts that come into view at the same time */
+
+  var io = anim ? new IntersectionObserver(function (entries) {
+    var k = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      play(e.target, k++ * STAGGER);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }) : null;
+
+  function play(el, base) {
+    el.style.setProperty('--rz-base', base + 'ms');
+    (el._rzUnits || []).forEach(function (u) { u.el.style.transitionDelay = (base + u.d) + 'ms'; });
+    el.classList.add('rz-in');
+  }
+  function replay(el) { el.classList.remove('rz-in'); void el.offsetWidth; play(el, 0); }
+
+  function split(el, mode) {
+    if (el.classList.contains('rz-split')) return [];
+    var full = el.textContent.replace(/\s+/g, ' ').trim();
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], units = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      if (!text.trim()) return;
+      var frag = document.createDocumentFragment();
+      text.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        var w = document.createElement('span');
+        w.setAttribute('aria-hidden', 'true');
+        if (mode === 'letters') {
+          w.className = 'rz-wrd';
+          Array.from(part).forEach(function (ch) {
+            var l = document.createElement('span');
+            l.className = 'rz-l';
+            l.textContent = ch;
+            w.appendChild(l);
+            units.push(l);
+          });
+        } else {
+          w.className = 'rz-word';
+          w.textContent = part;
+          units.push(w);
+        }
+        frag.appendChild(w);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+    var sr = document.createElement('span');
+    sr.className = 'rz-sr';
+    sr.textContent = full;
+    el.appendChild(sr);
+    el.classList.add('rz-split');
+    /* about 40ms per letter / 70ms per word, capped so long lines finish in under a second */
+    var step = mode === 'letters' ? Math.min(40, 900 / Math.max(units.length, 1))
+                                  : Math.min(70, 900 / Math.max(units.length, 1));
+    return units.map(function (u, i) { return { el: u, d: Math.round(i * step) }; });
+  }
+
+  function initAnim() {
+    if (!anim) return;
+    each('[data-rz]', function (el) {
+      if (el._rzOn) return;
+      el._rzOn = true;
+      var mode = el.getAttribute('data-rz');
+      el._rzUnits = (mode === 'letters' || mode === 'words') ? split(el, mode) : [];
+      io.observe(el);
+    });
+    root.classList.add('rz-ready');
+  }
+
+  /* ---------- Industry tool ---------- */
+  var data = null;
+  try {
+    var src = document.getElementById('rzi-data');
+    data = src ? JSON.parse(src.textContent) : null;
+  } catch (err) {
+    if (window.console) console.warn('Raiz: the industry data has a formatting error, so results are shown without it.', err);
+  }
+  if (!data || !data.industries) {
+    root.classList.remove('rz-tool');
+    start();
+    return;
+  }
+
+  var form = document.querySelector('.rzi-tool');
+  var selInd = form && form.querySelector('select[name="industry"]');
+  var selMkt = form && form.querySelector('select[name="market"]');
+  var inWeb = form && form.querySelector('input[name="website"]');
+  var errEl = form && form.querySelector('.rzi-tool__error');
+  var btn = form && form.querySelector('button[type="submit"]');
+  var scan = form && form.querySelector('.rzi-scan');
+
+  function addOptions(sel, map, labelOf) {
+    if (!sel || sel._rzFilled) return;
+    sel._rzFilled = true;
+    Object.keys(map).forEach(function (key) {
+      var o = document.createElement('option');
+      o.value = key;
+      o.textContent = labelOf(map[key]);
+      sel.appendChild(o);
+    });
+  }
+  addOptions(selInd, data.industries, function (v) { return v.name; });
+  addOptions(selMkt, data.markets || {}, function (v) { return v; });
+
+  function markEmpty(sel) { if (sel) sel.classList.toggle('is-empty', !sel.value); }
+
+  /* pre-select from the link, e.g. yoursite.com/?industry=saas&market=northeast&website=example.com */
+  var q = {};
+  location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (m, k, v) {
+    try { q[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+  });
+  if (selInd && q.industry && data.industries[q.industry]) selInd.value = q.industry;
+  if (selMkt && q.market && (data.markets || {})[q.market]) selMkt.value = q.market;
+  if (inWeb && q.website) inWeb.value = q.website;
+  markEmpty(selInd); markEmpty(selMkt);
+
+  /* tidy the typed website: "https://www.Site.com/page" becomes "site.com"; empty if it doesn't look like a web address */
+  function cleanSite(v) {
+    v = String(v || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[\/?#]/)[0].toLowerCase();
+    return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v) ? v : '';
+  }
+
+  function clamp(v) { v = +v || 0; return Math.max(0, Math.min(100, v)); }
+
+  function profile(ik, mk, site) {
+    var ind = data.industries[ik];
+    var over = (ind.markets && ind.markets[mk]) || {};
+    var w = over.winner || ind.winner, o = over.overlooked || ind.overlooked;
+    var present = Math.round(clamp(o.rate));
+    return {
+      industryKey: ik, marketKey: mk, website: site || '',
+      industry: ind.name, market: (data.markets || {})[mk] || '',
+      winner: w, overlooked: o,
+      gap: Math.round(clamp(w.rate) - clamp(o.rate)),
+      present: present, absent: 100 - present,
+      dimensions: data.dimensions || []
+    };
+  }
+
+  /* radar chart: industry leaders and the example profile on one chart */
+  var CX = 160, CY = 150, R = 92;
+  function pt(i, r) { var a = -Math.PI / 2 + i * Math.PI / 3; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; }
+  function f1(n) { return n.toFixed(1); }
+  function poly(rad) { var s = []; for (var i = 0; i < 6; i++) { var p = pt(i, rad(i)); s.push(f1(p[0]) + ',' + f1(p[1])); } return s.join(' '); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function wrap(label) {
+    var w = label.split(' ');
+    if (w.length < 2 || label.length < 13) return [label];
+    var best = 1, bestLen = 1e9;
+    for (var i = 1; i < w.length; i++) {
+      var m = Math.max(w.slice(0, i).join(' ').length, w.slice(i).join(' ').length);
+      if (m < bestLen) { bestLen = m; best = i; }
+    }
+    return [w.slice(0, best).join(' '), w.slice(best).join(' ')];
+  }
+  function shape(scores, color, delay) {
+    var s = '<g class="rzi-radar__shape" style="--c:' + color + ';--d:' + delay + 'ms"><polygon points="' + poly(function (k) { return R * clamp(scores[k]) / 100; }) + '"/>';
+    for (var i = 0; i < 6; i++) { var v = pt(i, R * clamp(scores[i]) / 100); s += '<circle cx="' + f1(v[0]) + '" cy="' + f1(v[1]) + '" r="3.5"/>'; }
+    return s + '</g>';
+  }
+  function overlaySVG(p) {
+    var labels = p.dimensions, i, s;
+    s = '<svg class="rzi-radar" viewBox="-24 4 368 296" role="img" aria-label="Industry leaders score higher than the example profile on all six visibility dimensions.">';
+    [0.25, 0.5, 0.75, 1].forEach(function (f) { s += '<polygon class="rzi-radar__ring" points="' + poly(function () { return R * f; }) + '"/>'; });
+    for (i = 0; i < 6; i++) { var a = pt(i, R); s += '<line class="rzi-radar__axis" x1="' + CX + '" y1="' + CY + '" x2="' + f1(a[0]) + '" y2="' + f1(a[1]) + '"/>'; }
+    for (i = 0; i < 6; i++) {
+      var lp = pt(i, R + 16);
+      var anchor = Math.abs(lp[0] - CX) < 4 ? 'middle' : (lp[0] > CX ? 'start' : 'end');
+      var lines = anchor === 'middle' ? [labels[i] || ''] : wrap(labels[i] || '');
+      var first = i === 0 ? -0.25 : (i === 3 ? 0.95 : 0.35 - (lines.length - 1) * 0.575);
+      s += '<text class="rzi-radar__label" x="' + f1(lp[0]) + '" y="' + f1(lp[1]) + '" text-anchor="' + anchor + '">';
+      lines.forEach(function (t, j) { s += '<tspan x="' + f1(lp[0]) + '" dy="' + (j === 0 ? first : 1.15).toFixed(2) + 'em">' + esc(t) + '</tspan>'; });
+      s += '</text>';
+    }
+    s += shape(p.winner.scores || [], 'var(--rzi-win)', 200);
+    s += shape(p.overlooked.scores || [], 'var(--rzi-lose)', 450);
+    return s + '</svg>';
+  }
+
+  /* 100 dots: green = appearances, orange = absent */
+  function dots(p) {
+    each('[data-rzi-dots]', function (box) {
+      var html = '';
+      for (var i = 0; i < 100; i++) html += '<i' + (i < p.present ? ' class="is-hit"' : '') + ' style="--i:' + i + '"></i>';
+      box.innerHTML = html;
+    });
+  }
+
+  function fill(p) {
+    each('[data-rzi]', function (el) {
+      var k = el.getAttribute('data-rzi'), v = null;
+      if (k === 'industry') v = p.industry;
+      else if (k === 'market') v = p.market;
+      else if (k === 'website') v = p.website || 'Your business';
+      else if (k === 'winner-rate') v = clamp(p.winner.rate) + '%';
+      else if (k === 'overlooked-rate') v = clamp(p.overlooked.rate) + '%';
+      else if (k === 'gap') v = p.gap + ' pts';
+      else if (k === 'present') v = p.present;
+      else if (k === 'absent') v = p.absent;
+      if (v !== null) el.textContent = v;
+    });
+    each('[data-rzi-overlay]', function (box) { box.innerHTML = overlaySVG(p); });
+    each('[data-rzi-dim]', function (card) {
+      var i = parseInt(card.getAttribute('data-rzi-dim'), 10);
+      setBar(card.querySelector('.rzi-dim__bar:not(.rzi-dim__bar--lose)'), clamp(p.winner.scores[i]));
+      setBar(card.querySelector('.rzi-dim__bar--lose'), clamp(p.overlooked.scores[i]));
+    });
+    function setBar(bar, v) {
+      if (!bar) return;
+      var fillEl = bar.querySelector('i'), val = bar.querySelector('.rzi-dim__val');
+      if (fillEl) fillEl.style.setProperty('--v', v);
+      if (val) val.textContent = v;
+    }
+    dots(p);
+  }
+
+  /* booking links carry the visitor's choice and any ad tracking tags, e.g. ?industry=SaaS%20%26%20software&market=West&website=example.com */
+  function links(p) {
+    each('[data-rzi-link]', function (a) {
+      if (!a.hasAttribute('data-rzi-base')) a.setAttribute('data-rzi-base', a.getAttribute('href') || '');
+      var base = a.getAttribute('data-rzi-base');
+      if (!/^https?:/i.test(base)) return;
+      var h = base.indexOf('#'), hash = h > -1 ? base.slice(h) : '', url = h > -1 ? base.slice(0, h) : base;
+      var add = ['industry=' + encodeURIComponent(p.industry), 'market=' + encodeURIComponent(p.market)];
+      if (p.website) add.push('website=' + encodeURIComponent(p.website));
+      Object.keys(q).forEach(function (k) {
+        if (/^utm_/i.test(k) || ['gclid', 'fbclid', 'msclkid'].indexOf(k) > -1) add.push(encodeURIComponent(k) + '=' + encodeURIComponent(q[k]));
+      });
+      a.setAttribute('href', url + (url.indexOf('?') > -1 ? '&' : '?') + add.join('&') + hash);
+    });
+  }
+
+  function apply(ik, mk, site) {
+    var p = profile(ik, mk, site);
+    var first = !root.classList.contains('rz-revealed');
+    fill(p);
+    links(p);
+    root.classList.add('rz-revealed');
+    window.RaizProfile = p;
+    try { document.dispatchEvent(new CustomEvent('raiz:profile', { detail: p })); } catch (e) {}
+    initAnim();
+    if (!first && anim) {
+      /* new choice after the first reveal: replay the chart and dots that are already showing */
+      each('.rzi-graphic.rz-in, .rzi-impact__stat.rz-in', replay);
+    }
+    return p;
+  }
+
+  /* progressive reveal: quick steps, then the results open and the page scrolls to them */
+  function runScan(industryName, done) {
+    if (!scan || reduce) { done(); return; }
+    var steps = scan.querySelectorAll('.rzi-scan__step');
+    var title = scan.querySelector('.rzi-scan__title');
+    if (title) title.textContent = 'Building the ' + industryName + ' profile';
+    [].forEach.call(steps, function (s) { s.classList.remove('is-active', 'is-done'); });
+    scan.hidden = false;
+    var i = 0;
+    (function next() {
+      if (i > 0) { steps[i - 1].classList.remove('is-active'); steps[i - 1].classList.add('is-done'); }
+      if (i >= steps.length) { if (title) title.textContent = 'Your ' + industryName + ' profile is ready below'; setTimeout(done, 280); return; }
+      steps[i].classList.add('is-active');
+      i++;
+      setTimeout(next, 560);
+    })();
+  }
+
+  if (form) {
+    [selInd, selMkt].forEach(function (sel) {
+      if (sel) sel.addEventListener('change', function () { markEmpty(sel); });
+    });
+    if (inWeb) inWeb.addEventListener('input', function () { inWeb.removeAttribute('aria-invalid'); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn && btn.disabled) return;
+      var ik = selInd ? selInd.value : '', mk = selMkt ? selMkt.value : '';
+      var site = inWeb ? cleanSite(inWeb.value) : '';
+      if (inWeb) inWeb.setAttribute('aria-invalid', site ? 'false' : 'true');
+      if (!ik || !mk || !data.industries[ik] || (inWeb && !site)) {
+        if (errEl) errEl.hidden = false;
+        (!ik ? selInd : (!mk ? selMkt : inWeb)).focus();
+        return;
+      }
+      if (errEl) errEl.hidden = true;
+      if (inWeb) inWeb.value = site;
+      if (btn) btn.disabled = true;
+      runScan(data.industries[ik].name, function () {
+        apply(ik, mk, site);
+        if (btn) btn.disabled = false;
+        var target = document.getElementById('industry-results');
+        if (target) {
+          requestAnimationFrame(function () {
+            target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+            var h = target.querySelector('h2');
+            if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e2) {} }
+          });
+        }
+      });
+    });
+  }
+
+  function start() {
+    initAnim();
+    document.addEventListener('DOMContentLoaded', initAnim);
+    window.addEventListener('load', initAnim);
+    setTimeout(initAnim, 1500);
+  }
+  start();
+})();
+</script>
+<!-- ===== END RAIZ SECTION 6 ===== -->

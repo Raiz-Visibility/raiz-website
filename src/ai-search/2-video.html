@@ -1,0 +1,315 @@
+<!-- ===== RAIZ VSL SECTION: RESEARCH BRIEFING (goes right after Section 2) ===== -->
+<!-- Paste into a GoHighLevel Custom HTML/JS element. Same design system as the hero. -->
+<!-- Includes the donor-site headline animation: the heading builds in letter by letter when it scrolls into view. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+
+<script>
+/* Headline animation: switch on before the section paints (skipped for visitors who prefer reduced motion) */
+if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('rz-anim');
+}
+</script>
+
+<style>
+.raiz-vsl{
+  /* ========== EDIT THESE (same values as the hero) ========== */
+  --rv-bg:#F1EDE4;
+  --rv-ink:#0E0E10;
+  --rv-muted:#5B5B5F;
+  --rv-accent:#FF4B2B;
+
+  --rv-max-width:1290px;
+  --rv-pad-top:70px;           /* space above (plus Section 2's bottom = gap between them) */
+  --rv-pad-bottom:70px;        /* space below (plus the case study's top = gap between them) */
+
+  --rv-heading-size:96px;      /* max heading size */
+  --rv-heading-fit:7.8;        /* width of the longest heading line in em, keeps each line whole (number only) */
+  --rv-body-size:18px;
+  --rv-play-size:88px;         /* play button */
+  /* ========================================================== */
+
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  padding:var(--rv-pad-top) 20px var(--rv-pad-bottom);
+  background:var(--rv-bg);
+  color:var(--rv-ink);
+  font-family:'Geist', system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.raiz-vsl *, .raiz-vsl *::before, .raiz-vsl *::after{ box-sizing:border-box; }
+.raiz-vsl :where(p, h2){ margin:0; }
+.raiz-vsl__container{ width:100%; max-width:var(--rv-max-width); margin:0 auto; }
+
+/* Header: eyebrow + heading */
+.raiz-vsl__main{ width:100%; container-type:inline-size; }
+.raiz-vsl__eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.raiz-vsl__eyebrow::before{ content:""; flex:0 0 auto; width:10px; height:10px; border:2px solid var(--rv-accent); border-radius:50%; }
+.raiz-vsl__eyebrow, .raiz-vsl__caption{
+  font-family:'Geist Mono', ui-monospace, monospace;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:0.08em;
+  line-height:1.3;
+  text-transform:uppercase;
+  color:var(--rv-muted);
+}
+.raiz-vsl__heading{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:var(--rv-heading-size);
+  font-size:min(var(--rv-heading-size), calc(100cqw / var(--rv-heading-fit)));
+  font-weight:800;
+  font-stretch:75%;
+  font-variation-settings:"opsz" 96, "wdth" 75, "wght" 800;
+  letter-spacing:-0.02em;
+  line-height:0.88;
+  text-transform:uppercase;
+  color:var(--rv-ink);
+}
+.raiz-vsl__heading span{ display:block; white-space:nowrap; }
+.raiz-vsl__accent{ color:var(--rv-accent); }
+
+/* Video: right under the headline */
+.raiz-vsl__player{
+  position:relative;
+  margin-top:48px;
+  width:100%;
+  aspect-ratio:16 / 9;
+  border-radius:28px;
+  overflow:hidden;
+  background:var(--rv-ink) center / cover no-repeat;
+  isolation:isolate;
+}
+.raiz-vsl__player::after{          /* soft shade so the button reads on any poster */
+  content:""; position:absolute; inset:0; z-index:0;
+  background:radial-gradient(circle at center, rgba(14,14,16,.0) 0%, rgba(14,14,16,.35) 100%);
+  pointer-events:none;
+}
+.raiz-vsl__play{
+  position:absolute; left:50%; top:50%; z-index:1;
+  width:var(--rv-play-size); height:var(--rv-play-size);
+  margin:calc(var(--rv-play-size) / -2) 0 0 calc(var(--rv-play-size) / -2);
+  display:flex; align-items:center; justify-content:center;
+  padding:0; border:0; border-radius:50%;
+  background:var(--rv-accent); color:#fff;
+  cursor:pointer;
+  box-shadow:0 18px 40px -16px rgba(255,75,43,.6);
+  transition:transform .25s cubic-bezier(.22,1,.36,1);
+}
+.raiz-vsl__play:hover, .raiz-vsl__play:focus-visible{ transform:scale(1.07); }
+.raiz-vsl__play:focus-visible{ outline:2px solid #fff; outline-offset:4px; }
+.raiz-vsl__play svg{ width:34%; height:34%; margin-left:6%; }
+.raiz-vsl__player iframe, .raiz-vsl__player video{
+  position:absolute; inset:0; z-index:2; width:100%; height:100%; border:0; background:#000;
+}
+.raiz-vsl__player.is-playing::after{ display:none; }
+.raiz-vsl__caption{ margin-top:16px; text-align:center; }
+
+/* Copy: below the video, two columns on desktop */
+.raiz-vsl__copy{
+  margin-top:48px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:14px 64px;
+}
+.raiz-vsl__body{
+  font-family:'Geist', sans-serif;
+  font-size:var(--rv-body-size);
+  font-weight:400;
+  letter-spacing:-0.005em;
+  line-height:1.45;
+  color:var(--rv-muted);
+}
+
+/* Tablet */
+@media (max-width:1199px){
+  .raiz-vsl{ --rv-pad-top:50px; --rv-pad-bottom:50px; --rv-heading-size:72px; --rv-body-size:17px; --rv-play-size:76px; }
+  .raiz-vsl__player{ margin-top:40px; }
+  .raiz-vsl__copy{ margin-top:40px; grid-template-columns:1fr; max-width:640px; }
+}
+/* Mobile */
+@media (max-width:809px){
+  .raiz-vsl{ --rv-pad-top:40px; --rv-pad-bottom:40px; --rv-heading-size:46px; --rv-body-size:16px; --rv-play-size:64px; }
+  .raiz-vsl__player{ margin-top:28px; border-radius:18px; }
+  .raiz-vsl__copy{ margin-top:28px; }
+  .raiz-vsl__eyebrow, .raiz-vsl__caption{ font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .raiz-vsl__play{ transition:none; }
+}
+
+/* ===== Headline animation (from the donor site) ===== */
+html.rz-anim .rz-sr{ position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+html.rz-anim .rz-wrd{ display:inline-block; white-space:nowrap; }
+html.rz-anim .rz-l{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(.73em) rotate(-14deg) scale(.8);
+  transition:opacity .4s ease-out, transform .8s cubic-bezier(.2,1.3,.4,1);
+}
+html.rz-anim .rz-in .rz-l{ opacity:1; transform:none; }
+/* keep the heading hidden until it is split so it never flashes; if the script never runs, show it after 4 seconds */
+html.rz-anim .raiz-vsl__heading:not(.rz-split){ visibility:hidden; animation:rz-safe-vis 0s 4s forwards; }
+@keyframes rz-safe-vis{ to{ visibility:visible; } }
+</style>
+
+<section class="raiz-vsl" id="research-briefing" aria-labelledby="raiz-vsl-heading">
+  <div class="raiz-vsl__container">
+
+    <div class="raiz-vsl__main">
+      <div class="raiz-vsl__eyebrow">The next competitive advantage</div>
+      <h2 id="raiz-vsl-heading" class="raiz-vsl__heading">
+        <span>When the rules change,</span>
+        <span class="raiz-vsl__accent">so does who can win.</span>
+      </h2>
+    </div>
+
+    <!--
+      VIDEO: paste your link into data-video. Works with:
+        YouTube   https://www.youtube.com/watch?v=VIDEO_ID  (or youtu.be/VIDEO_ID)
+        Vimeo     https://vimeo.com/VIDEO_ID
+        GHL media / any .mp4, .webm or .mov file link
+        Any other embed URL (Wistia, Loom, etc.)
+      Optional: put a cover image link in data-poster.
+    -->
+    <div class="raiz-vsl__player" data-video="" data-poster="">
+      <button class="raiz-vsl__play" type="button" aria-label="Play the research briefing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"></path></svg>
+      </button>
+    </div>
+    <p class="raiz-vsl__caption">A research briefing from Raiz</p>
+
+    <div class="raiz-vsl__copy">
+      <p class="raiz-vsl__body">For years, established businesses held a significant advantage in search. But AI is opening up new opportunities for businesses to compete for customers.</p>
+      <p class="raiz-vsl__body">Our research reveals what’s changing, what’s separating the winners, and how businesses can position themselves for what’s next.</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* ===== VIDEO PLAYER ===== */
+(function () {
+  function embedUrl(url) {
+    var m;
+    if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/))) {
+      return 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    }
+    if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) {
+      return 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1';
+    }
+    return url;
+  }
+
+  function initPlayer(box) {
+    if (box.getAttribute('data-ready')) return;
+    box.setAttribute('data-ready', '1');
+    var poster = (box.getAttribute('data-poster') || '').trim();
+    if (poster) box.style.backgroundImage = 'url("' + poster.replace(/"/g, '%22') + '")';
+
+    var btn = box.querySelector('.raiz-vsl__play');
+    btn.addEventListener('click', function () {
+      var url = (box.getAttribute('data-video') || '').trim();
+      if (!url) { console.warn('Raiz VSL: add your video link to data-video.'); return; }
+      var el;
+      if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(url)) {
+        el = document.createElement('video');
+        el.src = url;
+        el.controls = true;
+        el.autoplay = true;
+        el.setAttribute('playsinline', '');
+        if (poster) el.poster = poster;
+      } else {
+        el = document.createElement('iframe');
+        el.src = embedUrl(url);
+        el.title = 'A research briefing from Raiz';
+        el.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media');
+        el.setAttribute('allowfullscreen', '');
+      }
+      btn.remove();
+      box.classList.add('is-playing');
+      box.appendChild(el);
+      if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
+
+  function run() {
+    var boxes = document.querySelectorAll('.raiz-vsl__player');
+    for (var i = 0; i < boxes.length; i++) initPlayer(boxes[i]);
+  }
+  run();
+  document.addEventListener('DOMContentLoaded', run);
+})();
+
+/* ===== HEADLINE ANIMATION: letters build in when the heading scrolls into view ===== */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('rz-anim')) return;
+
+  var HEADINGS = '.raiz-vsl__heading';
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('rz-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+  function split(el) {
+    if (el.classList.contains('rz-split')) return;
+    var full = el.textContent.replace(/\s+/g, ' ').trim();
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], letters = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      if (!text.trim()) return;
+      var frag = document.createDocumentFragment();
+      text.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        var w = document.createElement('span');
+        w.className = 'rz-wrd';
+        w.setAttribute('aria-hidden', 'true');
+        Array.from(part).forEach(function (ch) {
+          var l = document.createElement('span');
+          l.className = 'rz-l';
+          l.textContent = ch;
+          w.appendChild(l);
+          letters.push(l);
+        });
+        frag.appendChild(w);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+
+    /* about 40ms per letter, capped so the whole heading finishes in under a second */
+    var step = Math.min(40, 900 / Math.max(letters.length, 1));
+    letters.forEach(function (l, i) { l.style.transitionDelay = Math.round(i * step) + 'ms'; });
+
+    /* screen readers still get the full sentence */
+    var sr = document.createElement('span');
+    sr.className = 'rz-sr';
+    sr.textContent = full;
+    el.appendChild(sr);
+    el.classList.add('rz-split');
+  }
+
+  function init() {
+    [].forEach.call(document.querySelectorAll(HEADINGS), function (el) {
+      if (el.classList.contains('rz-split')) return;
+      split(el);
+      io.observe(el);
+    });
+  }
+  init();
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('load', init);
+})();
+</script>
+<!-- ===== END RAIZ VSL SECTION ===== -->
