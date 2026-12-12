@@ -1226,7 +1226,8 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
   };
   var UNAVAILABLE = "We can't run the check right now. Please try again shortly, or email " + CONTACT + '.';
   var widget, busy = false, pollTimer = null, tsFailed = false;
-  var POLL_LIMIT = 10 * 60 * 1000;
+  var POLL_LIMIT = 15 * 60 * 1000;  // the server calls a run failed after 15 minutes
+  var SLOW_AFTER = 3 * 60 * 1000, runStarted = 0;
   function release() { busy = false; if (btn) btn.disabled = false; }
 
   function showError(msg) { if (!err) return; err.textContent = msg; err.hidden = !msg; }
@@ -1313,7 +1314,8 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     var done = axes.filter(function (a) { return !a.pending; }).length;
     if (d.status === 'complete') setStatus(d.measured ? 'Done. ' + d.measured + ' of ' + axes.length + ' areas measured.' : "Done, but we couldn't measure your site this time.");
     else if (d.status === 'failed') setStatus("We couldn't finish every check. Here's what we measured.");
-    else setStatus('Measuring your business… ' + done + ' of ' + axes.length + ' areas in.');
+    else setStatus('Measuring your business… ' + done + ' of ' + axes.length + ' areas in.' +
+      (Date.now() - runStarted > SLOW_AFTER ? " Some sites take longer to read, so this one may need a few more minutes." : ''));
   }
 
   function poll(id, started) {
@@ -1380,7 +1382,8 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
         setStatus('Starting…');
         if (res.j.row) render(res.j.row);
         if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        poll(res.j.id, Date.now());
+        runStarted = Date.now();
+        poll(res.j.id, runStarted);
       })
       .catch(function (ex) { release(); showError(ex.message || UNAVAILABLE); })
       .then(function () { if (widget !== undefined && window.turnstile) window.turnstile.reset(widget); });
