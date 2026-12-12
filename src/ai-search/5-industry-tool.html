@@ -1224,6 +1224,14 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     rate_limited: "You've run several checks already. Please try again later.",
     not_enabled: "The live check isn't switched on yet. Please book a review below or email " + CONTACT + '.'
   };
+  // Why an area has no score (the platform API's lead_chart.REASONS).
+  var REASONS = {
+    check_failed: "Check didn't finish",
+    no_profile: 'No Google profile found',
+    no_reviews: 'No Google reviews yet',
+    site_unreadable: "Couldn't read your site",
+    no_service_pages: 'No service pages found'
+  };
   var UNAVAILABLE = "We can't run the check right now. Please try again shortly, or email " + CONTACT + '.';
   var widget, busy = false, pollTimer = null, tsFailed = false;
   var POLL_LIMIT = 15 * 60 * 1000;  // the server calls a run failed after 15 minutes
@@ -1298,7 +1306,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
         score = Math.round(a.score || 0);
         if (band === 'Strong') cls += ' is-band-strong';
         if (band === 'Falling short') cls += ' is-band-short';
-      } else { cls += ' is-unmeasured'; band = 'Not measured'; }
+      } else { cls += ' is-unmeasured'; band = REASONS[a.reason] || 'Not measured'; }
       return '<li class="' + cls + '"><span class="rzc-item__name">' + esc(a.label) + '</span>' +
         '<span class="rzc-item__band">' + esc(band) + (score !== '' ? ' · ' + score : '') + '</span>' +
         '<span class="rzc-item__bar" aria-hidden="true"><i style="--v:' + (a.measured ? score : 0) + '"></i></span></li>';
