@@ -418,6 +418,9 @@
 html.rz-tool:not(.rz-revealed) [data-rzi-after-reveal]{ display:none !important; }
 /* The live chart and the booking section wait until the form is sent */
 html:not(.rz-chart) [data-rzi-after-chart]{ display:none !important; }
+.rzi-field--wide{ grid-column:1 / -1; }
+.rzi-field__opt{ text-transform:none; letter-spacing:0; opacity:.7; }
+.rzi-field__hint{ display:block; margin-top:6px; font-size:12.5px; line-height:1.4; color:var(--rzi-on-dark-muted); }
 
 /* Live AI search profile */
 .rzc-hp{ position:absolute !important; left:-9999px; width:1px; height:1px; opacity:0; }
@@ -510,6 +513,11 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
           <label class="rzi-field">
             <span class="rzi-field__label">Main service</span>
             <input class="rzi-input" type="text" name="service" placeholder="Roof repair" required="">
+          </label>
+          <label class="rzi-field rzi-field--wide">
+            <span class="rzi-field__label">Google Business Profile link <span class="rzi-field__opt">(optional)</span></span>
+            <input class="rzi-input" type="text" name="gbp" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste your Google Maps link or share link">
+            <span class="rzi-field__hint">Find your business on Google Maps, tap Share and paste the link. Without it we search by name and city.</span>
           </label>
           <input type="text" name="fax" tabindex="-1" autocomplete="off" aria-hidden="true" class="rzc-hp">
           <div data-turnstile=""></div>
@@ -1222,6 +1230,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     invalid_service: 'Please shorten the service.',
     bot_check_failed: "The security check didn't go through. Please try again.",
     rate_limited: "You've run several checks already. Please try again later.",
+    invalid_gbp: "That doesn't look like a Google Maps link. Paste the link from Share on your Google Maps listing, or leave it blank.",
     not_enabled: "The live check isn't switched on yet. Please book a review below or email " + CONTACT + '.'
   };
   // Why an area has no score (the platform API's lead_chart.REASONS).
@@ -1373,7 +1382,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
       return;
     }
     busy = true; if (btn) btn.disabled = true;
-    var body = Object.assign({}, data, { turnstile_token: token || '', fax: '' });
+    var body = Object.assign({}, data, { gbp: val('gbp'), turnstile_token: token || '', fax: '' });
     fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; });
