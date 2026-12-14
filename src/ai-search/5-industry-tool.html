@@ -633,7 +633,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
         <p class="rzi-lead">These are the kinds of questions people ask before deciding who to contact.</p>
         <p class="rzi-body">When your business isn&rsquo;t in the answer, you may miss the chance to be considered, even if you would have been the right choice.</p>
         <p class="rzi-body" data-rzx-rival-count="" hidden=""></p>
-        <p class="rzi-note">Asked today. AI answers change from day to day, so this is a snapshot, not a permanent score. An answer counts only when the AI gave one: Google doesn&rsquo;t show an AI Overview for every search.</p>
+        <p class="rzi-note">Asked today. AI answers change from day to day, so this is a snapshot, not a permanent score. An answer counts only when the AI gave one. When Google shows no AI Overview, we ask GoogleGoogle doesn&rsquo;t show an AI Overview for every search.rsquo;s AI Mode instead.</p>
       </div>
     </div>
 
@@ -1220,7 +1220,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
   function qa(sel) { return [].slice.call(document.querySelectorAll(sel)); }
   function setText(sel, t) { qa(sel).forEach(function (el) { el.textContent = t; }); }
   function show(sel, on) { qa(sel).forEach(function (el) { el.hidden = !on; }); }
-  var SOURCES = { chatgpt: 'ChatGPT', google: 'Google AI Overview' };
+  var SOURCES = { chatgpt: 'ChatGPT', google: 'Google AI' };
   var KINDS = { discovery: 'Discovery question', comparison: 'Comparison question', reputation: 'Reputation question', ready: 'Ready-to-buy question' };
 
   // Two businesses on one radar: a full shape when all five areas are scored, dots otherwise.
@@ -1319,7 +1319,8 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
           var v = row[src];
           var cls = v === true ? 'rzi-status rzi-status--hit' : (v === false ? 'rzi-status' : 'rzi-status rzx-status--none');
           var t = v === true ? 'Named you' : (v === false ? 'Not mentioned' : 'No AI answer');
-          return '<span class="' + cls + '">' + SOURCES[src] + ': ' + t + '</span>';
+          var label = src === 'google' && v != null ? (row.google_via === 'ai_mode' ? 'Google AI Mode' : 'Google AI Overview') : SOURCES[src];
+          return '<span class="' + cls + '">' + label + ': ' + t + '</span>';
         }).join('');
         var div = document.createElement('div');
         div.className = 'rzi-query rzx-query';
