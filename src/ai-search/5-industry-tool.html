@@ -1007,7 +1007,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
 
   /* tidy the typed website: "https://www.Site.com/page" becomes "site.com"; empty if it doesn't look like a web address */
   function cleanSite(v) {
-    v = String(v || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[\/?#]/)[0].toLowerCase();
+    v = String(v || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[\/?#:]/)[0].toLowerCase();
     return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v) ? v : '';
   }
 
@@ -1132,7 +1132,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     initAnim();
     if (!first && anim) {
       /* new choice after the first reveal: replay the chart and dots that are already showing */
-      each('.rzi-graphic.rz-in, .rzi-impact__stat.rz-in', replay);
+      each('.rzi-graphic:not(.rzc-figure).rz-in, .rzi-impact__stat.rz-in', replay);
     }
     return p;
   }
@@ -1188,6 +1188,10 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
       });
     });
   }
+
+  /* the live chart form has no industry dropdowns: once a chart starts, open the example sections
+     below it with the local services numbers and the visitor's own website */
+  window.RaizShowExample = function (site) { apply('local-services', 'national', cleanSite(site)); };
 
   function start() {
     initAnim();
@@ -1396,6 +1400,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
         if (res.j.status === 'unavailable') throw new Error(UNAVAILABLE);
         fill(data);
         root.classList.add('rz-chart');
+        try { if (window.RaizShowExample) window.RaizShowExample(data.website); } catch (e2) {}
         if (pollTimer) clearTimeout(pollTimer);
         setStatus('Starting…');
         if (res.j.row) render(res.j.row);
