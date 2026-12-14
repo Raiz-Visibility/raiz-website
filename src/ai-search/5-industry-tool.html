@@ -282,6 +282,15 @@
 .rzi-query small{ grid-column:1; font-size:12.5px; color:var(--rzi-muted); }
 .rzi-status{ grid-column:2; grid-row:1 / span 2; padding:5px 11px; border-radius:999px; font-family:'Geist Mono', ui-monospace, monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; color:#B3321D; background:rgba(255,75,43,.1); }
 .rzi-status--hit{ color:#127A61; background:rgba(47,197,165,.14); }
+.rzx-status--none{ color:var(--rzi-muted); background:rgba(0,0,0,.05); }
+.rzx-query{ grid-template-columns:minmax(0,1fr); }
+.rzx-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.rzx-tags .rzi-status{ grid-column:auto; grid-row:auto; }
+.rzx-where{ display:block; margin-top:2px; font-size:12px; font-weight:400; color:var(--rzi-muted); }
+.rzx-dots{ grid-template-columns:repeat(8, minmax(0,1fr)); max-width:320px; gap:8px; }
+.rzx-vs .rzc-item__bar + .rzc-item__bar{ margin-top:4px; }
+.rzx-vs .rzc-item__bar i{ background:#C8F25A; }
+.rzx-vs .rzx-bar--rival i{ background:var(--rzi-win); }
 
 /* =====================================================================
    4. WHO'S SHOWING UP INSTEAD?
@@ -564,8 +573,10 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
 </section>
 
 
-<!-- ===================== 2. YOUR BUSINESS. A DIFFERENT PICTURE. (opens after Reveal) ===================== -->
-<section class="rzi rzi-results" id="industry-results" data-rzi-after-reveal="" aria-labelledby="rzi-results-heading">
+<!-- ===================== 2. YOU VS. YOUR TOP COMPETITOR (live, opens with the chart) =====================
+     Filled from the chart's "rival" part: the business AI named most for the visitor's service and city
+     (or the top Google Maps listing when AI named nobody), scored on the same five areas. -->
+<section class="rzi rzi-results" id="industry-results" data-rzi-after-chart="" aria-labelledby="rzi-results-heading">
   <div class="rzi__container">
 
     <div class="rzi-results__top">
@@ -573,183 +584,95 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
       <a class="rzi-results__change" href="#explore-industry">Change details</a>
     </div>
 
-    <h2 id="rzi-results-heading" class="rzi-h2" data-rz="letters">
+    <h2 id="rzi-results-heading" class="rzi-h2">
       <span>Your business.</span>
       <span class="rzi-accent">A different picture.</span>
     </h2>
-    <p class="rzi-lead rzi-results__lead" data-rz="up">See how your AI search profile could compare with the businesses leading your industry.</p>
-    <div class="rzi-chips">
-      <span class="rzi-chip rzi-chip--site" data-rzi="website">yourbusiness.com</span>
-      <span class="rzi-chip" data-rzi="industry">Your industry</span>
-      <span class="rzi-chip" data-rzi="market">Your market</span>
-    </div>
+    <p class="rzi-lead rzi-results__lead" data-rzx-rival-lead="">Finding the business AI recommends most in your market…</p>
 
-    <!-- Leaders vs. example profile: drawn from the industry data below -->
-    <figure class="rzi-graphic" data-rz="up">
+    <figure class="rzi-graphic" data-rzx-rival="" hidden="">
       <div class="rzi-compare">
         <div>
-          <div data-rzi-overlay=""></div>
+          <div data-rzx-overlay=""></div>
           <div class="rzi-legend">
-            <span><i style="background:var(--rzi-win)"></i>Industry leaders</span>
-            <span><i style="background:var(--rzi-lose)"></i>Example profile</span>
+            <span><i style="background:#C8F25A"></i><span data-rzx-you-name="">Your business</span></span>
+            <span><i style="background:var(--rzi-win)"></i><span data-rzx-rival-name="">Top competitor</span></span>
           </div>
         </div>
-        <div class="rzi-scores">
-          <div class="rzi-score">
-            <p class="rzi-score__label">Example profile</p>
-            <span class="rzi-score__num" data-rzi="overlooked-rate">–</span>
-            <p class="rzi-score__sub">AI appearance rate</p>
-          </div>
-          <div class="rzi-score rzi-score--win">
-            <p class="rzi-score__label">Industry leaders</p>
-            <span class="rzi-score__num" data-rzi="winner-rate">–</span>
-            <p class="rzi-score__sub">AI appearance rate</p>
-          </div>
-          <div class="rzi-gapline">
-            <p>Difference in appearance rates</p>
-            <strong data-rzi="gap">–</strong>
-          </div>
-        </div>
+        <ul class="rzc-list rzx-vs" data-rzx-vs=""></ul>
       </div>
-      <figcaption class="rzi-note">Illustrative example for a typical overlooked business in <span data-rzi="industry">your industry</span>. Your website hasn’t been analyzed yet. Your actual profile is measured in your strategy review.</figcaption>
+      <figcaption class="rzi-note" data-rzx-rival-note="">Both businesses measured the same way, today, on scores from 0 to 100.</figcaption>
     </figure>
-
-    <!-- Six visibility dimensions. Keep the order matched to "dimensions" in the data below. -->
-    <details class="rzi-more">
-      <summary>Explore the six visibility dimensions</summary>
-      <div class="rzi-more__body">
-        <div class="rzi-dims">
-          <article class="rzi-dim" data-rzi-dim="0">
-            <span class="rzi-dim__num">01</span>
-            <h3 class="rzi-dim__title">Brand recognition</h3>
-            <p class="rzi-dim__text">How clearly AI identifies the business as an established, credible name in its market.</p>
-            <div class="rzi-dim__bars">
-              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-            </div>
-          </article>
-          <article class="rzi-dim" data-rzi-dim="1">
-            <span class="rzi-dim__num">02</span>
-            <h3 class="rzi-dim__title">Recommendation frequency</h3>
-            <p class="rzi-dim__text">How often the business is actively recommended, not just mentioned, when customers ask who to choose.</p>
-            <div class="rzi-dim__bars">
-              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-            </div>
-          </article>
-          <article class="rzi-dim" data-rzi-dim="2">
-            <span class="rzi-dim__num">03</span>
-            <h3 class="rzi-dim__title">Competitive presence</h3>
-            <p class="rzi-dim__text">How often the business appears alongside, or instead of, the competitors customers are comparing.</p>
-            <div class="rzi-dim__bars">
-              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-            </div>
-          </article>
-          <article class="rzi-dim" data-rzi-dim="3">
-            <span class="rzi-dim__num">04</span>
-            <h3 class="rzi-dim__title">Visibility consistency</h3>
-            <p class="rzi-dim__text">How reliably the business shows up across different questions, phrasings and moments in the customer’s decision.</p>
-            <div class="rzi-dim__bars">
-              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-            </div>
-          </article>
-          <article class="rzi-dim" data-rzi-dim="4">
-            <span class="rzi-dim__num">05</span>
-            <h3 class="rzi-dim__title">Customer discovery</h3>
-            <p class="rzi-dim__text">How often the business surfaces for customers who haven’t searched for it by name.</p>
-            <div class="rzi-dim__bars">
-              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-            </div>
-          </article>
-          <article class="rzi-dim" data-rzi-dim="5">
-            <span class="rzi-dim__num">06</span>
-            <h3 class="rzi-dim__title">Cross-platform visibility</h3>
-            <p class="rzi-dim__text">How consistently the business appears across ChatGPT, Google AI Overviews, Perplexity and other AI platforms.</p>
-            <div class="rzi-dim__bars">
-              <div class="rzi-dim__bar"><span class="rzi-dim__bar-label">Leaders</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-              <div class="rzi-dim__bar rzi-dim__bar--lose"><span class="rzi-dim__bar-label">Example</span><span class="rzi-dim__track"><i></i></span><span class="rzi-dim__val">–</span></div>
-            </div>
-          </article>
-        </div>
-        <p class="rzi-note">Example dimension scores out of 100.</p>
-      </div>
-    </details>
 
   </div>
 </section>
 
 
-<!-- ===================== 3. THE SEARCHES YOU'RE NOT PART OF (opens after Reveal) ===================== -->
-<section class="rzi rzi-impact" data-rzi-after-reveal="" aria-labelledby="rzi-impact-heading">
+<!-- ===================== 3. THE SEARCHES YOU'RE NOT PART OF (live) =====================
+     Four buyer questions, each asked to ChatGPT and read from Google's AI Overview (the chart's "searches" part). -->
+<section class="rzi rzi-impact" data-rzi-after-chart="" aria-labelledby="rzi-impact-heading">
   <div class="rzi__container">
 
     <div class="rzi-eyebrow">What this means for your business</div>
-    <h2 id="rzi-impact-heading" class="rzi-h2" data-rz="letters">
-      <span>The searches you’re</span>
+    <h2 id="rzi-impact-heading" class="rzi-h2">
+      <span>The searches you&rsquo;re</span>
       <span class="rzi-accent">not part of.</span>
     </h2>
 
     <div class="rzi-impact__grid">
-      <div class="rzi-impact__stat" data-rz="up">
-        <p class="rzi-big"><span data-rzi="absent">–</span><small> / 100</small></p>
-        <p class="rzi-impact__label">Relevant AI answers without your business in this example.</p>
-        <div class="rzi-dots" data-rzi-dots="" aria-hidden="true"></div>
-        <div class="rzi-dots-legend">
-          <span><i style="background:var(--rzi-win)"></i><span data-rzi="present">–</span> appearances</span>
-          <span><i style="background:var(--rzi-lose)"></i><span data-rzi="absent">–</span> absent</span>
+      <div class="rzi-impact__stat">
+        <p class="rzi-big"><span data-rzx-absent="">&ndash;</span><small data-rzx-total=""></small></p>
+        <p class="rzi-impact__label" data-rzx-impact-label="">Asking AI the questions your customers ask…</p>
+        <div class="rzi-dots rzx-dots" data-rzx-dots="" aria-hidden="true"></div>
+        <div class="rzi-dots-legend" data-rzx-dots-legend="" hidden="">
+          <span><i style="background:var(--rzi-win)"></i><span data-rzx-present="">&ndash;</span> with you</span>
+          <span><i style="background:var(--rzi-lose)"></i><span data-rzx-absent="">&ndash;</span> without you</span>
         </div>
       </div>
       <div class="rzi-impact__copy">
-        <p class="rzi-lead" data-rz="up">These are the kinds of questions people ask before deciding who to contact.</p>
-        <p class="rzi-body" data-rz="up">When your business isn’t in the answer, you may miss the chance to be considered, even if you would have been the right choice.</p>
-        <p class="rzi-note" data-rz="up">Illustrative sample of 100 answers, based on the example profile above. Not actual customer searches, lost leads or revenue.</p>
+        <p class="rzi-lead">These are the kinds of questions people ask before deciding who to contact.</p>
+        <p class="rzi-body">When your business isn&rsquo;t in the answer, you may miss the chance to be considered, even if you would have been the right choice.</p>
+        <p class="rzi-body" data-rzx-rival-count="" hidden=""></p>
+        <p class="rzi-note">Asked today. AI answers change from day to day, so this is a snapshot, not a permanent score. An answer counts only when the AI gave one. When Google shows no AI Overview, we ask Google&rsquo;s AI Mode instead.</p>
       </div>
     </div>
 
-    <div class="rzi-queries" data-rz="up">
-      <p class="rzi-eyebrow">Example searches</p>
-      <div class="rzi-query"><p>Who are the most trusted companies in my area?</p><small>Discovery question</small><span class="rzi-status">Not mentioned</span></div>
-      <div class="rzi-query"><p>Which businesses offer the best service and value?</p><small>Comparison question</small><span class="rzi-status">Not mentioned</span></div>
-      <div class="rzi-query"><p>Which local companies have the strongest customer reviews?</p><small>Reputation question</small><span class="rzi-status rzi-status--hit">Mentioned</span></div>
-      <div class="rzi-query"><p>Who should I contact for a quote?</p><small>Ready-to-buy question</small><span class="rzi-status">Not mentioned</span></div>
+    <div class="rzi-queries" data-rzx-queries="" hidden="">
+      <p class="rzi-eyebrow">The searches we ran</p>
     </div>
 
   </div>
 </section>
 
 
-<!-- ===================== 4. WHO'S SHOWING UP INSTEAD? (opens after Reveal) ===================== -->
-<section class="rzi rzi-compete" data-rzi-after-reveal="" aria-labelledby="rzi-compete-heading">
+<!-- ===================== 4. WHO'S SHOWING UP INSTEAD? (live) =====================
+     The businesses the AI answers named, most-named first (the chart's "shortlist" part). -->
+<section class="rzi rzi-compete" data-rzi-after-chart="" aria-labelledby="rzi-compete-heading">
   <div class="rzi__container">
 
     <div class="rzi-eyebrow">The competitive reality</div>
-    <h2 id="rzi-compete-heading" class="rzi-h2" data-rz="letters">
-      <span>Who’s showing up</span>
+    <h2 id="rzi-compete-heading" class="rzi-h2">
+      <span>Who&rsquo;s showing up</span>
       <span class="rzi-accent">instead?</span>
     </h2>
 
     <div class="rzi-row rzi-compete__row">
       <div class="rzi-main">
-        <p class="rzi-lead" data-rz="up">Your next customer may be asking AI about the very services you offer.</p>
-        <p class="rzi-body" data-rz="up" style="margin-top:16px">Knowing which competitors appear, and what may be driving their visibility, gives us a starting point for changing your competitive position.</p>
+        <p class="rzi-lead">Your next customer may be asking AI about the very services you offer.</p>
+        <p class="rzi-body" style="margin-top:16px">Knowing which competitors appear, and what may be driving their visibility, gives us a starting point for changing your competitive position.</p>
       </div>
       <div class="rzi-side">
-        <div class="rzi-shortlist" data-rz="up">
-          <p class="rzi-mono">Example AI shortlist</p>
-          <p class="rzi-shortlist__ask">“Who should I contact for a quote?”</p>
-          <div class="rzi-shortlist__row"><span>Competitor A</span><span class="rzi-status rzi-status--hit">Recommended</span></div>
-          <div class="rzi-shortlist__row"><span>Competitor B</span><span class="rzi-status rzi-status--hit">Recommended</span></div>
-          <div class="rzi-shortlist__row"><span class="rzi-domain" data-rzi="website">yourbusiness.com</span><span class="rzi-status">Not mentioned</span></div>
-          <p class="rzi-note">Illustrative example. Your review shows the real competitors appearing in your market.</p>
+        <div class="rzi-shortlist">
+          <p class="rzi-mono">The AI shortlist</p>
+          <p class="rzi-shortlist__ask" data-rzx-ask="">Asking AI…</p>
+          <div data-rzx-shortlist=""></div>
+          <p class="rzi-note">Businesses ChatGPT or Google&rsquo;s AI Overview named across the four searches, most-named first.</p>
         </div>
       </div>
     </div>
 
-    <div class="rzi-inline-cta" data-rz="up">
-      <a class="rzi-btn" href="#strategy-review">See how Raiz can help close the gap <span aria-hidden="true">→</span></a>
+    <div class="rzi-inline-cta">
+      <a class="rzi-btn" href="#strategy-review">See how Raiz can help close the gap <span aria-hidden="true">&rarr;</span></a>
       <p>Explore what a personalized strategy review includes.</p>
     </div>
 
@@ -840,40 +763,6 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     </div>
   </div>
 </section>
-
-<!--
-  INDUSTRY DATA (placeholder numbers, replace with your research).
-  - "dimensions": the six axes of the radar chart, in the same order as the six dimension cards above.
-  - "industries": one entry per industry. "winner" = industry leaders, "overlooked" = the example profile.
-    "rate" = AI appearance rate (%), "scores" = the six dimension scores (0 to 100).
-    The difference, the "not part of" number and the 100 dots are all worked out from the two rates.
-    Optional per-market numbers: add "markets": { "northeast": { "winner": {...}, "overlooked": {...} } } inside an industry.
-  - "markets": the geographic market list.
-  Keep the format exactly (double quotes, commas between entries, no comma after the last one).
--->
-<script type="application/json" id="rzi-data">
-{
-  "dimensions": ["Brand recognition", "Recommendation frequency", "Competitive presence", "Visibility consistency", "Customer discovery", "Cross-platform visibility"],
-  "industries": {
-    "local-services":  { "name": "Local services",        "winner": { "rate": 78, "scores": [86, 82, 76, 84, 72, 80] }, "overlooked": { "rate": 17, "scores": [34, 18, 28, 22, 30, 20] } },
-    "home-services":   { "name": "Home services",         "winner": { "rate": 71, "scores": [78, 74, 70, 76, 80, 66] }, "overlooked": { "rate": 19, "scores": [30, 20, 26, 24, 32, 18] } },
-    "healthcare":      { "name": "Healthcare & wellness", "winner": { "rate": 74, "scores": [82, 76, 72, 80, 78, 70] }, "overlooked": { "rate": 21, "scores": [36, 22, 30, 28, 34, 24] } },
-    "professional":    { "name": "Professional services", "winner": { "rate": 69, "scores": [74, 72, 68, 74, 76, 64] }, "overlooked": { "rate": 16, "scores": [28, 17, 24, 20, 30, 16] } },
-    "saas":            { "name": "SaaS & software",       "winner": { "rate": 66, "scores": [72, 70, 66, 72, 74, 60] }, "overlooked": { "rate": 15, "scores": [26, 16, 22, 20, 28, 14] } },
-    "ecommerce":       { "name": "Ecommerce & retail",    "winner": { "rate": 72, "scores": [80, 74, 70, 76, 72, 78] }, "overlooked": { "rate": 18, "scores": [32, 19, 26, 24, 28, 30] } },
-    "real-estate":     { "name": "Real estate",           "winner": { "rate": 64, "scores": [76, 66, 70, 68, 62, 72] }, "overlooked": { "rate": 14, "scores": [30, 15, 24, 18, 22, 26] } },
-    "hospitality":     { "name": "Hospitality & travel",  "winner": { "rate": 68, "scores": [74, 70, 66, 72, 76, 64] }, "overlooked": { "rate": 17, "scores": [28, 18, 24, 22, 30, 20] } }
-  },
-  "markets": {
-    "national": "United States (national)",
-    "northeast": "Northeast",
-    "southeast": "Southeast",
-    "midwest": "Midwest",
-    "southwest": "Southwest",
-    "west": "West"
-  }
-}
-</script>
 
 <script>
 /* ===== RAIZ SECTION 6: ANIMATION + INDUSTRY TOOL ===== */
@@ -1189,10 +1078,6 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     });
   }
 
-  /* the live chart form has no industry dropdowns: once a chart starts, open the example sections
-     below it with the local services numbers and the visitor's own website */
-  window.RaizShowExample = function (site) { apply('local-services', 'national', cleanSite(site)); };
-
   function start() {
     initAnim();
     document.addEventListener('DOMContentLoaded', initAnim);
@@ -1329,12 +1214,155 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
 
   function setStatus(t) { if (statusEl) statusEl.textContent = t; }
 
+  /* ---------- Your competitors, from the chart's searches, shortlist and rival parts ---------- */
+  var you = { name: 'Your business' };
+  function q(sel) { return document.querySelector(sel); }
+  function qa(sel) { return [].slice.call(document.querySelectorAll(sel)); }
+  function setText(sel, t) { qa(sel).forEach(function (el) { el.textContent = t; }); }
+  function show(sel, on) { qa(sel).forEach(function (el) { el.hidden = !on; }); }
+  var SOURCES = { chatgpt: 'ChatGPT', google: 'Google AI' };
+  var KINDS = { discovery: 'Discovery question', comparison: 'Comparison question', reputation: 'Reputation question', ready: 'Ready-to-buy question' };
+
+  // Two businesses on one radar: a full shape when all five areas are scored, dots otherwise.
+  function vsChart(axes, mine, theirs) {
+    var n = axes.length;
+    function pt(i, r) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; }
+    function shape(vals, color) {
+      var pts = [], dots = '';
+      vals.forEach(function (v, i) {
+        if (v == null) return;
+        var p = pt(i, R * Math.max(0, Math.min(100, v)) / 100);
+        pts.push(f1(p[0]) + ',' + f1(p[1]));
+        dots += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="4"/>';
+      });
+      var whole = pts.length === n && n >= 3;
+      return '<g class="rzi-radar__shape" style="--c:' + color + '">' + (whole ? '<polygon points="' + pts.join(' ') + '"/>' : '') + dots + '</g>';
+    }
+    var s = '<svg class="rzi-radar" viewBox="-24 4 368 296" role="img" aria-label="Your business and your top competitor across ' + n + ' areas.">';
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      s += '<polygon class="rzi-radar__ring" points="' + axes.map(function (_, i) { var p = pt(i, R * f); return f1(p[0]) + ',' + f1(p[1]); }).join(' ') + '"/>';
+    });
+    axes.forEach(function (a, i) {
+      var p = pt(i, R), lp = pt(i, R + 18);
+      var anchor = Math.abs(lp[0] - CX) < 4 ? 'middle' : (lp[0] > CX ? 'start' : 'end');
+      s += '<line class="rzi-radar__axis" x1="' + CX + '" y1="' + CY + '" x2="' + f1(p[0]) + '" y2="' + f1(p[1]) + '"/>';
+      s += '<text class="rzi-radar__label" x="' + f1(lp[0]) + '" y="' + f1(lp[1] + 4) + '" text-anchor="' + anchor + '">' + esc(a.label) + '</text>';
+    });
+    return s + shape(theirs, 'var(--rzi-win)') + shape(mine, '#C8F25A') + '</svg>';
+  }
+
+  function score(v) { return v == null ? null : Math.round(v); }
+
+  function renderRival(d) {
+    var r = d.rival || { pending: true }, lead = q('[data-rzx-rival-lead]');
+    if (r.pending) { if (lead) lead.textContent = 'Finding the business AI recommends most in your market…'; show('[data-rzx-rival]', false); return; }
+    if (!r.ok) {
+      if (lead) lead.textContent = r.reason === 'no_competitor'
+        ? "We couldn't find a competitor with a website to compare you with this time. Your strategy review looks at your whole market."
+        : "We couldn't finish the competitor check this time. Your strategy review looks at your whole market.";
+      show('[data-rzx-rival]', false);
+      return;
+    }
+    var why = r.picked === 'maps' ? 'the top Google Maps listing for your service' : 'the business AI recommends most for your service';
+    if (lead) lead.textContent = 'How you compare with ' + r.name + ', ' + why + '.';
+    setText('[data-rzx-you-name]', you.name);
+    setText('[data-rzx-rival-name]', r.name);
+    var axes = d.axes || [], theirs = {};
+    (r.axes || []).forEach(function (a) { theirs[a.key] = a.score; });
+    var mine = axes.map(function (a) { return a.measured ? a.score : null; });
+    var them = axes.map(function (a) { return theirs[a.key] == null ? null : theirs[a.key]; });
+    var ov = q('[data-rzx-overlay]'); if (ov) ov.innerHTML = vsChart(axes, mine, them);
+    qa('[data-rzx-rival]').forEach(function (el) { el.classList.add('rz-in'); });
+    var list = q('[data-rzx-vs]');
+    if (list) list.innerHTML = axes.map(function (a, i) {
+      var m = score(mine[i]), t = score(them[i]);
+      return '<li class="rzc-item"><span class="rzc-item__name">' + esc(a.label) + '</span>' +
+        '<span class="rzc-item__band">You ' + (m == null ? '–' : m) + ' · ' + esc(r.name) + ' ' + (t == null ? '–' : t) + '</span>' +
+        '<span class="rzc-item__bar" aria-hidden="true"><i style="--v:' + (m || 0) + '"></i></span>' +
+        '<span class="rzc-item__bar rzx-bar--rival" aria-hidden="true"><i style="--v:' + (t || 0) + '"></i></span></li>';
+    }).join('');
+    var facts = [];
+    if (r.rating != null) facts.push(r.name + ' has a ' + (Math.round(r.rating * 10) / 10) + ' star rating' + (r.reviews != null ? ' from ' + r.reviews + ' Google reviews' : '') + '.');
+    facts.push('Both businesses measured the same way, today, on scores from 0 to 100. A dash means that area could not be measured.');
+    setText('[data-rzx-rival-note]', facts.join(' '));
+    show('[data-rzx-rival]', true);
+  }
+
+  function renderSearches(d) {
+    var s = d.searches || { pending: true }, label = q('[data-rzx-impact-label]');
+    if (s.pending || !s.ok) {
+      setText('[data-rzx-absent]', '–'); setText('[data-rzx-total]', '');
+      if (label) label.textContent = s.pending ? 'Asking AI the questions your customers ask…' : "We couldn't get AI answers this time. Your strategy review runs these searches in full.";
+      show('[data-rzx-dots-legend]', false); show('[data-rzx-queries]', false); show('[data-rzx-rival-count]', false);
+      var dz = q('[data-rzx-dots]'); if (dz) dz.innerHTML = '';
+      return;
+    }
+    var absent = s.answers - s.you;
+    setText('[data-rzx-absent]', String(absent));
+    setText('[data-rzx-total]', ' / ' + s.answers);
+    setText('[data-rzx-present]', String(s.you));
+    if (label) label.textContent = 'AI answers that left your business out, from ' + s.answers + ' answers to four customer questions.';
+    var dots = q('[data-rzx-dots]');
+    if (dots) { var h = ''; for (var i = 0; i < s.answers; i++) h += '<i' + (i < s.you ? ' class="is-hit"' : '') + '></i>'; dots.innerHTML = h; }
+    show('[data-rzx-dots-legend]', true);
+    qa('.rzi-impact__stat').forEach(function (el) { el.classList.add('rz-in'); });
+    var rc = q('[data-rzx-rival-count]');
+    if (rc) {
+      rc.hidden = !(s.rival_name && s.rival != null);
+      if (!rc.hidden) rc.textContent = 'In the same answers, ' + s.rival_name + ' appeared ' + s.rival + ' time' + (s.rival === 1 ? '' : 's') + ', and your business ' + s.you + '.';
+    }
+    var box = q('[data-rzx-queries]');
+    if (box) {
+      qa('[data-rzx-queries] .rzi-query').forEach(function (el) { el.remove(); });
+      (s.questions || []).forEach(function (row) {
+        var tags = ['chatgpt', 'google'].map(function (src) {
+          var v = row[src];
+          var cls = v === true ? 'rzi-status rzi-status--hit' : (v === false ? 'rzi-status' : 'rzi-status rzx-status--none');
+          var t = v === true ? 'Named you' : (v === false ? 'Not mentioned' : 'No AI answer');
+          var label = src === 'google' && v != null ? (row.google_via === 'ai_mode' ? 'Google AI Mode' : 'Google AI Overview') : SOURCES[src];
+          return '<span class="' + cls + '">' + label + ': ' + t + '</span>';
+        }).join('');
+        var div = document.createElement('div');
+        div.className = 'rzi-query rzx-query';
+        div.innerHTML = '<p>' + esc(row.q) + '</p><small>' + esc(KINDS[row.kind] || '') + '</small><span class="rzx-tags">' + tags + '</span>';
+        box.appendChild(div);
+      });
+      box.hidden = false;
+    }
+  }
+
+  function renderShortlist(d) {
+    var s = d.shortlist || { pending: true }, ask = q('[data-rzx-ask]'), list = q('[data-rzx-shortlist]');
+    if (!list) return;
+    if (s.pending || !s.ok) {
+      if (ask) ask.textContent = s.pending ? 'Asking AI…' : "We couldn't get AI answers this time.";
+      list.innerHTML = '';
+      return;
+    }
+    if (ask) ask.textContent = '“' + s.question + '”';
+    var rows = (s.names || []).map(function (n) {
+      var where = (n.sources || []).map(function (k) { return SOURCES[k] || k; }).join(' and ');
+      return '<div class="rzi-shortlist__row"><span>' + esc(n.name) + '<small class="rzx-where">' + esc(where) + '</small></span>' +
+        '<span class="rzi-status rzi-status--hit">Named ' + n.count + '×</span></div>';
+    });
+    if (!rows.length) rows.push('<div class="rzi-shortlist__row"><span>AI named no businesses in these answers.</span></div>');
+    rows.push('<div class="rzi-shortlist__row"><span class="rzi-domain">' + esc(you.name) + '</span>' +
+      '<span class="' + (s.you_named ? 'rzi-status rzi-status--hit">Named' : 'rzi-status">Not mentioned') + '</span></div>');
+    list.innerHTML = rows.join('');
+  }
+
+  function renderInsights(d) {
+    try { renderRival(d); renderSearches(d); renderShortlist(d); } catch (e) { if (window.console) console.warn('Raiz: competitor sections', e); }
+  }
+
   function render(d) {
     var axes = d.axes || [];
     drawChart(axes);
     drawList(axes);
     var done = axes.filter(function (a) { return !a.pending; }).length;
-    if (d.status === 'complete') setStatus(d.measured ? 'Done. ' + d.measured + ' of ' + axes.length + ' areas measured.' : "Done, but we couldn't measure your site this time.");
+    renderInsights(d);
+    if (d.status === 'running' && axes.length && done === axes.length) setStatus('Your ' + axes.length + ' areas are in. Now checking how you compare with your competitors…');
+    else if (d.status === 'complete') setStatus(d.measured ? 'Done. ' + d.measured + ' of ' + axes.length + ' areas measured.' : "Done, but we couldn't measure your site this time.");
     else if (d.status === 'failed') setStatus("We couldn't finish every check. Here's what we measured.");
     else setStatus('Measuring your business… ' + done + ' of ' + axes.length + ' areas in.' +
       (Date.now() - runStarted > SLOW_AFTER ? " Some sites take longer to read, so this one may need a few more minutes." : ''));
@@ -1356,6 +1384,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
   }
 
   function fill(data) {
+    you.name = data.business_name || host(data.website);
     if (siteEl) siteEl.textContent = host(data.website);
     ['website', 'city', 'service'].forEach(function (k) {
       document.querySelectorAll('[data-rzc-field="' + k + '"]').forEach(function (el) { el.textContent = k === 'website' ? host(data.website) : data[k]; });
@@ -1399,8 +1428,8 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
         }
         if (res.j.status === 'unavailable') throw new Error(UNAVAILABLE);
         fill(data);
+        renderInsights({});
         root.classList.add('rz-chart');
-        try { if (window.RaizShowExample) window.RaizShowExample(data.website); } catch (e2) {}
         if (pollTimer) clearTimeout(pollTimer);
         setStatus('Starting…');
         if (res.j.row) render(res.j.row);
