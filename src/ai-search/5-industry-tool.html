@@ -1007,7 +1007,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
 
   /* tidy the typed website: "https://www.Site.com/page" becomes "site.com"; empty if it doesn't look like a web address */
   function cleanSite(v) {
-    v = String(v || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[\/?#]/)[0].toLowerCase();
+    v = String(v || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[\/?#:]/)[0].toLowerCase();
     return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v) ? v : '';
   }
 
@@ -1132,7 +1132,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     initAnim();
     if (!first && anim) {
       /* new choice after the first reveal: replay the chart and dots that are already showing */
-      each('.rzi-graphic.rz-in, .rzi-impact__stat.rz-in', replay);
+      each('.rzi-graphic:not(.rzc-figure).rz-in, .rzi-impact__stat.rz-in', replay);
     }
     return p;
   }
@@ -1155,7 +1155,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     })();
   }
 
-  if (form && selInd) {
+  if (form) {
     [selInd, selMkt].forEach(function (sel) {
       if (sel) sel.addEventListener('change', function () { markEmpty(sel); });
     });
