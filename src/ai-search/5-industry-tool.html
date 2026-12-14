@@ -1155,7 +1155,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
     })();
   }
 
-  if (form) {
+  if (form && selInd) {
     [selInd, selMkt].forEach(function (sel) {
       if (sel) sel.addEventListener('change', function () { markEmpty(sel); });
     });
@@ -1188,6 +1188,10 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
       });
     });
   }
+
+  /* the live chart form has no industry dropdowns: once a chart starts, open the example sections
+     below it with the local services numbers and the visitor's own website */
+  window.RaizShowExample = function (site) { apply('local-services', 'national', cleanSite(site)); };
 
   function start() {
     initAnim();
@@ -1396,6 +1400,7 @@ html.rz-anim:not(.rz-ready) [data-rz="up"]{ animation:rz-safe-show 0s 4s forward
         if (res.j.status === 'unavailable') throw new Error(UNAVAILABLE);
         fill(data);
         root.classList.add('rz-chart');
+        try { if (window.RaizShowExample) window.RaizShowExample(data.website); } catch (e2) {}
         if (pollTimer) clearTimeout(pollTimer);
         setStatus('Starting…');
         if (res.j.row) render(res.j.row);
